@@ -7,6 +7,10 @@
   <meta name="description" content="Pretty Deco (@pretty_deco6) — متجر توزيعات، باقات تخرج، إطارات مخصصة، ورد ساتان وهدايا في سيق، ولاية معسكر. الطلب مباشرة عبر واتساب.">
   <meta name="theme-color" content="#2B0F3F">
 
+  <!-- PWA Manifest & Apple Touch Icon -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+
   <!-- Open Graph / Social -->
   <meta property="og:title" content="Pretty Deco | توزيعات وديكور وهدايا مخصصة">
   <meta property="og:description" content="اكتشف 54 منتجاً مخصصاً للمناسبات: باقات جاهزة، توزيعات، تخرج ومناقشة، إطارات، ديكور حفلات وورد ساتان — سيق، ولاية معسكر.">
@@ -128,13 +132,14 @@
           >×</button>
         </div>
 
-        <button type="button" id="open-categories-btn" class="filter-btn">
+        <button type="button" id="open-filters-btn" class="filter-btn" aria-haspopup="dialog" aria-controls="filter-sheet">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" y1="6" x2="20" y2="6"></line>
             <line x1="7" y1="12" x2="17" y2="12"></line>
             <line x1="10" y1="18" x2="14" y2="18"></line>
           </svg>
           <span data-i18n="filterBtn">تصفية</span>
+          <span class="filter-count-badge hidden" id="filter-count-badge">0</span>
         </button>
       </section>
 
@@ -415,6 +420,16 @@
             rel="noopener noreferrer"
             data-i18n="orderWhatsapp"
           >طلب مباشر عبر واتساب</a>
+          <button type="button" class="btn-share btn-block" id="modal-share-btn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span data-i18n="shareProduct">مشاركة المنتج</span>
+          </button>
         </div>
       </div>
     </div>
@@ -439,6 +454,56 @@
         >
       </div>
       <div class="sheet-list" id="sheet-categories-list"></div>
+    </div>
+  </div>
+
+  <!-- Advanced Filters Bottom Sheet -->
+  <div class="overlay hidden" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title">
+    <div class="overlay-backdrop" data-close="filter-sheet"></div>
+    <div class="sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="filter-sheet-title" data-i18n="advancedFiltersTitle">تصفية متقدمة</h2>
+        <button type="button" class="close-btn" data-close="filter-sheet" aria-label="Close">×</button>
+      </div>
+
+      <div class="filter-sheet-body">
+        <div class="filter-section">
+          <h3 class="filter-section-title" data-i18n="filterCategoryLabel">القسم</h3>
+          <div class="filter-pills-wrap" id="filter-categories"></div>
+        </div>
+
+        <div class="filter-section">
+          <h3 class="filter-section-title" data-i18n="filterPriceTypeLabel">نوع السعر</h3>
+          <div class="filter-pills-wrap" id="filter-price-types"></div>
+        </div>
+
+        <div class="filter-section">
+          <h3 class="filter-section-title" data-i18n="filterPriceRangeLabel">نطاق السعر (دج / DA)</h3>
+          <div class="price-range-grid">
+            <div class="modal-group">
+              <label for="filter-price-min" class="modal-label" data-i18n="priceMinLabel">الحد الأدنى</label>
+              <input type="number" id="filter-price-min" class="text-input" min="0" inputmode="numeric" placeholder="20">
+            </div>
+            <div class="modal-group">
+              <label for="filter-price-max" class="modal-label" data-i18n="priceMaxLabel">الحد الأقصى</label>
+              <input type="number" id="filter-price-max" class="text-input" min="0" inputmode="numeric" placeholder="2000">
+            </div>
+          </div>
+          <div class="price-presets-row" id="price-presets">
+            <button type="button" class="option-chip" data-min="" data-max="200">≤ 200</button>
+            <button type="button" class="option-chip" data-min="200" data-max="1000">200 – 1000</button>
+            <button type="button" class="option-chip" data-min="1000" data-max="">1000+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-sheet-footer">
+        <button type="button" class="btn-outline-sm filter-reset-btn" id="filter-reset-btn" data-i18n="resetAllFilters">إعادة ضبط</button>
+        <button type="button" class="btn-primary filter-apply-btn" id="filter-apply-btn">
+          <span id="filter-live-count">عرض 54 منتجاً</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -518,6 +583,13 @@
       </div>
     </div>
   </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <!-- Toast Feedback -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>

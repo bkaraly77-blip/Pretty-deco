@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Pretty Deco">
+  <defs>
+    <linearGradient id="pdBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6EFFB"/>
+      <stop offset="55%" stop-color="#EFE2F5"/>
+      <stop offset="100%" stop-color="#E2CEEE"/>
+    </linearGradient>
+    <linearGradient id="pdGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8CFA2"/>
+      <stop offset="50%" stop-color="#C9A76E"/>
+      <stop offset="100%" stop-color="#8B6830"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#pdBg)"/>
+  <circle cx="110" cy="112" r="96" fill="#D3BEE5" opacity="0.38"/>
+  <circle cx="408" cy="404" r="110" fill="#D3BEE5" opacity="0.35"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="url(#pdGold)" stroke-width="6" stroke-opacity="0.6"/>
+  <circle cx="256" cy="256" r="168" fill="#FFFFFF" fill-opacity="0.55" stroke="url(#pdGold)" stroke-width="4" stroke-dasharray="10 8"/>
+  <!-- Upper & Lower Wings -->
+  <path d="M256 244c-26-66-102-104-126-50-18 42 18 82 68 88-40 16-58 58-34 84 28 30 78-6 92-64 14 58 64 94 92 64 24-26 6-68-34-84 50-6 86-46 68-88-24-54-100-16-126 50z"
+        fill="url(#pdGold)" fill-opacity="0.35" stroke="url(#pdGold)" stroke-width="11" stroke-linejoin="round"/>
+  <!-- Inner Wing Accents -->
+  <circle cx="188" cy="222" r="12" fill="#8B6830" opacity="0.45"/>
+  <circle cx="324" cy="222" r="12" fill="#8B6830" opacity="0.45"/>
+  <circle cx="206" cy="306" r="8" fill="#C9A76E" opacity="0.6"/>
+  <circle cx="306" cy="306" r="8" fill="#C9A76E" opacity="0.6"/>
+  <!-- Body & Antennae -->
+  <line x1="256" y1="184" x2="256" y2="338" stroke="#2B0F3F" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="256" cy="176" r="9" fill="#2B0F3F"/>
+  <path d="M256 172c-10-30-28-44-46-40M256 172c10-30 28-44 46-40" fill="none" stroke="#8B6830" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="208" cy="132" r="6" fill="#C9A76E"/>
+  <circle cx="304" cy="132" r="6" fill="#C9A76E"/>
+</svg>

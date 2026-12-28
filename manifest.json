@@ -1,0 +1,21 @@
+{
+  "name": "Pretty Deco",
+  "short_name": "Pretty Deco",
+  "description": "Pretty Deco (@pretty_deco6) — Dragées, packs événements, cadres personnalisés et cadeaux à Sig, Wilaya de Mascara.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8FD",
+  "theme_color": "#2B0F3F",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
