@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pretty Deco | ديكور، توزيعات وهدايا مخصصة — سيق، معسكر</title>
   <meta name="description" content="Pretty Deco (@pretty_deco6) — متجر توزيعات، باقات تخرج، إطارات مخصصة، ورد ساتان وهدايا في سيق، ولاية معسكر. الطلب مباشرة عبر واتساب.">
-  <meta name="theme-color" content="#2B0F3F">
+  <meta name="theme-color" content="#261036">
 
   <!-- PWA Manifest & Apple Touch Icon -->
   <link rel="manifest" href="manifest.json">
@@ -42,59 +42,55 @@
     })();
   </script>
 
-  <!-- Google Fonts: Cairo & Playfair Display -->
+  <!-- Google Fonts: Amiri, Cormorant Garamond, Tajawal & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app-shell">
-    <!-- Sticky Top Bar -->
+    <!-- Minimalist Centered Top Bar -->
     <header class="topbar" id="topbar">
-      <button type="button" class="brand-btn" id="brand-home-btn" aria-label="Pretty Deco Home">
-        <span class="brand-logo-wrap">
-          <img
-            id="brand-logo-img"
-            src="images/brand/logo.webp"
-            alt="Pretty Deco"
-            width="38"
-            height="38"
-          >
-        </span>
-        <span class="brand-meta">
-          <span class="brand-name">Pretty Deco</span>
-          <span class="brand-handle">@pretty_deco6</span>
-        </span>
-      </button>
-
-      <div class="topbar-actions">
-        <a
-          class="icon-btn whatsapp-top-btn"
-          id="top-whatsapp-btn"
-          href="https://wa.me/213696158591"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="WhatsApp"
-          title="WhatsApp"
-        >
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-        </a>
-
+      <div class="topbar-start">
         <button
           type="button"
-          class="icon-btn"
+          class="icon-ghost"
+          id="search-toggle-btn"
+          aria-label="Search"
+          aria-expanded="false"
+          aria-controls="search-drawer"
+          title="Search"
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
+          </svg>
+          <span class="search-dot hidden" id="search-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <button type="button" class="brand-center" id="brand-home-btn" aria-label="Pretty Deco Home">
+        <svg class="brand-butterfly" viewBox="0 0 36 26" width="24" height="18" fill="none" aria-hidden="true">
+          <path d="M18 12.5C15 5 6.5 2 3.5 6.5c-2 3.2 1.2 7.8 6.8 8.3-4 1.3-5.8 5.4-3.2 7.7 3 2.5 8.5-.7 10.9-6 2.4 5.3 7.9 8.5 10.9 6 2.6-2.3.8-6.4-3.2-7.7 5.6-.5 8.8-5.1 6.8-8.3C29.5 2 21 5 18 12.5z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+          <line x1="18" y1="7" x2="18" y2="20" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Pretty Deco</span>
+      </button>
+
+      <div class="topbar-end">
+        <button
+          type="button"
+          class="icon-ghost"
           id="theme-toggle"
           aria-label="Toggle theme"
           title="Toggle theme"
         >
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
           </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
@@ -109,13 +105,13 @@
       </div>
     </header>
 
-    <main class="main-content" id="main-content">
-      <!-- Search & Filter Row -->
-      <section class="search-bar-section" aria-label="Search">
+    <!-- Collapsible Search Drawer -->
+    <div class="search-drawer hidden" id="search-drawer" role="search">
+      <div class="search-drawer-inner">
         <div class="search-field">
-          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
           </svg>
           <input
             type="search"
@@ -131,69 +127,51 @@
             aria-label="Clear search"
           >×</button>
         </div>
-
-        <button type="button" id="open-filters-btn" class="filter-btn" aria-haspopup="dialog" aria-controls="filter-sheet">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" y1="6" x2="20" y2="6"></line>
-            <line x1="7" y1="12" x2="17" y2="12"></line>
-            <line x1="10" y1="18" x2="14" y2="18"></line>
-          </svg>
+        <button type="button" id="drawer-filter-btn" class="drawer-filter-btn" aria-haspopup="dialog" aria-controls="filter-sheet">
           <span data-i18n="filterBtn">تصفية</span>
-          <span class="filter-count-badge hidden" id="filter-count-badge">0</span>
         </button>
+        <button type="button" id="search-drawer-close" class="icon-ghost search-close-btn" aria-label="Close search">×</button>
+      </div>
+    </div>
+
+    <main class="main-content" id="main-content">
+      <!-- Editorial Boutique Hero -->
+      <section class="editorial-hero" id="promo-banner" aria-label="Vitrine">
+        <p class="hero-eyebrow" id="promo-count-pill">سيق، ولاية معسكر • 54 قطعة</p>
+        <h1 class="hero-title" data-i18n="promoTitle">لمسة فاخرة لمناسباتكم السعيدة</h1>
+        <button type="button" class="hero-cta" id="promo-packs-btn" data-i18n="promoCta">اكتشفي الباقات</button>
       </section>
 
-      <!-- Promo Banner -->
-      <section class="promo-banner" id="promo-banner" aria-label="Promotion">
-        <div class="promo-deco-orb orb-1" aria-hidden="true"></div>
-        <div class="promo-deco-orb orb-2" aria-hidden="true"></div>
-        <div class="promo-content">
-          <div class="promo-badges">
-            <span class="promo-pill" data-i18n="promoLocation">سيق، ولاية معسكر</span>
-            <span class="promo-pill promo-pill-gold" id="promo-count-pill">54 منتجاً متوفراً</span>
-          </div>
-          <h1 class="promo-title" data-i18n="promoTitle">لمسة فاخرة لمناسباتكم السعيدة</h1>
-          <p class="promo-subtitle" data-i18n="promoSubtitle">باقات جاهزة، توزيعات راقية، إطارات مخصصة وورد ساتان — تُصمّم بحب حسب طلبكم قبل 7 أيام من الموعد.</p>
-          <div class="promo-actions">
-            <button type="button" class="promo-cta-btn" id="promo-packs-btn" data-i18n="promoCta">تصفح الباقات الجاهزة</button>
-            <a
-              class="promo-link-btn"
-              id="promo-wa-link"
-              href="https://wa.me/213696158591"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="promoContact"
-            >تواصل عبر واتساب</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Horizontal Category Strip -->
+      <!-- Textual Category Tabs -->
       <section class="categories-strip" aria-label="Categories">
-        <div class="categories-scroll" id="category-pills"></div>
+        <div class="categories-scroll" id="category-pills" role="tablist"></div>
       </section>
 
       <!-- Catalog View -->
       <section id="catalog-view" class="catalog-view">
-        <!-- Toolbar: Quick Filters, Sort & Count -->
+        <!-- Ultra-Clean Single-Line Toolbar -->
         <div class="catalog-toolbar">
-          <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
-            <button type="button" class="qfilter-chip active" data-quick="all" data-i18n="quickAll">الكل</button>
-            <button type="button" class="qfilter-chip" data-quick="featured" data-i18n="quickFeatured">الأكثر طلباً</button>
-            <button type="button" class="qfilter-chip" data-quick="fixed" data-i18n="quickFixed">سعر ثابت</button>
-            <button type="button" class="qfilter-chip" data-quick="quantity" data-i18n="quickQuantity">حسب الكمية</button>
-          </div>
-
-          <div class="sort-count-row">
+          <div class="toolbar-single-row">
             <p class="results-count" id="results-count"></p>
-            <div class="sort-wrap">
-              <label for="sort-select" class="sr-only" data-i18n="sortLabel">الترتيب</label>
-              <select id="sort-select" class="sort-select" aria-label="Sort products">
-                <option value="default" data-i18n="sortDefault">افتراضي</option>
-                <option value="featured" data-i18n="sortFeatured">الأكثر طلباً</option>
-                <option value="price-asc" data-i18n="sortPriceAsc">الأقل سعراً</option>
-                <option value="price-desc" data-i18n="sortPriceDesc">الأعلى سعراً</option>
-              </select>
+            <div class="toolbar-controls">
+              <div class="sort-wrap">
+                <label for="sort-select" class="sr-only" data-i18n="sortLabel">الترتيب</label>
+                <select id="sort-select" class="sort-select" aria-label="Sort products">
+                  <option value="default" data-i18n="sortDefault">افتراضي</option>
+                  <option value="featured" data-i18n="sortFeatured">الأكثر طلباً</option>
+                  <option value="price-asc" data-i18n="sortPriceAsc">الأقل سعراً</option>
+                  <option value="price-desc" data-i18n="sortPriceDesc">الأعلى سعراً</option>
+                </select>
+              </div>
+              <button type="button" id="open-filters-btn" class="toolbar-filter-btn" aria-haspopup="dialog" aria-controls="filter-sheet">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                  <line x1="4" y1="6" x2="20" y2="6"></line>
+                  <line x1="7" y1="12" x2="17" y2="12"></line>
+                  <line x1="10" y1="18" x2="14" y2="18"></line>
+                </svg>
+                <span data-i18n="filterBtn">تصفية</span>
+                <span class="filter-count-badge hidden" id="filter-count-badge">0</span>
+              </button>
             </div>
           </div>
 
@@ -353,10 +331,10 @@
       <div class="footer-bottom artisan-signature">
         <div class="signature-emblem" aria-hidden="true">
           <svg viewBox="0 0 80 56" width="52" height="36" fill="none">
-            <ellipse cx="40" cy="28" rx="34" ry="22" fill="#EFE2F5" opacity="0.55"/>
-            <path d="M40 27c-6-13-22-20-28-10-4 8 3 17 14 18-8 3-12 12-7 17 6 6 17-1 21-12 4 11 15 18 21 12 5-5 1-14-7-17 11-1 18-10 14-18-6-10-22-3-28 10z" fill="#C9A76E" fill-opacity="0.32" stroke="#C9A76E" stroke-width="2" stroke-linejoin="round"/>
-            <line x1="40" y1="15" x2="40" y2="43" stroke="#8B6830" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M40 15c-2-5-6-7-9-6M40 15c2-5 6-7 9-6" stroke="#8B6830" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="40" cy="28" rx="34" ry="20" fill="#F4EEF8" opacity="0.7"/>
+            <path d="M40 27c-6-13-22-20-28-10-4 8 3 17 14 18-8 3-12 12-7 17 6 6 17-1 21-12 4 11 15 18 21 12 5-5 1-14-7-17 11-1 18-10 14-18-6-10-22-3-28 10z" stroke="#B89356" stroke-width="1.3" stroke-linejoin="round"/>
+            <line x1="40" y1="15" x2="40" y2="43" stroke="#8C6A32" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M40 15c-2-5-6-7-9-6M40 15c2-5 6-7 9-6" stroke="#8C6A32" stroke-width="1.2" stroke-linecap="round"/>
           </svg>
         </div>
         <p class="signature-quote" data-i18n="artisanQuote">كل قطعة تُصمَّم بحب وعناية لتليق بأجمل لحظاتكم ✨</p>
@@ -366,10 +344,10 @@
     </footer>
   </div>
 
-  <!-- Fixed Bottom Navigation (4 Tabs) -->
+  <!-- Floating Glass Pill Bottom Navigation (4 Tabs) -->
   <nav class="bottom-nav" aria-label="Main navigation">
     <button type="button" class="nav-tab active" data-tab="home" id="nav-home">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 10.5L12 3l9 7.5"></path>
         <path d="M5 9.5V20h14V9.5"></path>
       </svg>
@@ -377,21 +355,20 @@
     </button>
 
     <button type="button" class="nav-tab" data-tab="categories" id="nav-categories">
-      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"></rect>
+        <rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5"></rect>
+        <rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5"></rect>
+        <rect x="14" y="14" width="6.5" height="6.5" rx="1.5"></rect>
       </svg>
       <span data-i18n="navCategories">الأقسام</span>
     </button>
 
     <button type="button" class="nav-tab" data-tab="cart" id="nav-cart">
       <span class="nav-icon-wrap">
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 7h12l1.2 13H4.8L6 7z"></path>
+          <path d="M9 7a3 3 0 0 1 6 0"></path>
         </svg>
         <span class="nav-badge hidden" id="cart-badge">0</span>
       </span>
@@ -400,7 +377,7 @@
 
     <button type="button" class="nav-tab" data-tab="favorites" id="nav-favorites">
       <span class="nav-icon-wrap">
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
         </svg>
         <span class="nav-badge hidden" id="fav-badge">0</span>

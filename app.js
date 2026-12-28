@@ -38,10 +38,10 @@
       sheetSearchPlaceholder: 'ابحث عن قسم...',
       filterBtn: 'تصفية',
       promoLocation: 'سيق، ولاية معسكر',
-      promoCount: (n) => `${n} منتجاً متوفراً`,
+      promoCount: (n) => `سيق، ولاية معسكر • ${n} قطعة`,
       promoTitle: 'لمسة فاخرة لمناسباتكم السعيدة',
       promoSubtitle: 'باقات جاهزة، توزيعات راقية، إطارات مخصصة وورد ساتان — تُصمّم بحب حسب طلبكم قبل 7 أيام من الموعد.',
-      promoCta: 'تصفح الباقات الجاهزة',
+      promoCta: 'اكتشفي الباقات',
       promoContact: 'تواصل عبر واتساب',
       allCategories: 'الكل',
       quickAll: 'الكل',
@@ -53,7 +53,7 @@
       sortFeatured: 'الأكثر طلباً',
       sortPriceAsc: 'الأقل سعراً',
       sortPriceDesc: 'الأعلى سعراً',
-      resultsCount: (shown, total) => shown === total ? `${total} منتج` : `عرض ${shown} من ${total}`,
+      resultsCount: (shown, total) => shown === total ? `${total} قطعة` : `${shown} من ${total}`,
       emptySearchTitle: 'لا توجد نتائج مطابقة',
       emptySearchDesc: 'جرّب البحث بكلمة أخرى أو إعادة ضبط الفلاتر لعرض جميع المنتجات.',
       resetFilters: 'عرض كل المنتجات',
@@ -162,10 +162,10 @@
       sheetSearchPlaceholder: 'Rechercher une catégorie...',
       filterBtn: 'Filtrer',
       promoLocation: 'Sig, Wilaya de Mascara',
-      promoCount: (n) => `${n} produits disponibles`,
-      promoTitle: 'Une touche raffinée pour vos événements',
+      promoCount: (n) => `SIG, MASCARA • ${n} CRÉATIONS`,
+      promoTitle: "L'art d'offrir avec élégance",
       promoSubtitle: 'Packs prêts, dragées élégantes, cadres personnalisés et roses en satin — créés sur mesure avec un délai minimum de 7 jours.',
-      promoCta: 'Voir les Packs Prêts',
+      promoCta: 'Découvrir les coffrets',
       promoContact: 'Contacter sur WhatsApp',
       allCategories: 'Tous',
       quickAll: 'Tous',
@@ -173,11 +173,11 @@
       quickFixed: 'Prix fixe',
       quickQuantity: 'Sur quantité',
       sortLabel: 'Trier',
-      sortDefault: 'Par défaut',
+      sortDefault: 'Trier',
       sortFeatured: 'Populaires',
-      sortPriceAsc: 'Prix croissant',
-      sortPriceDesc: 'Prix décroissant',
-      resultsCount: (shown, total) => shown === total ? `${total} produits` : `${shown} sur ${total}`,
+      sortPriceAsc: 'Prix ↑',
+      sortPriceDesc: 'Prix ↓',
+      resultsCount: (shown, total) => shown === total ? `${total} créations` : `${shown} sur ${total}`,
       emptySearchTitle: 'Aucun résultat trouvé',
       emptySearchDesc: 'Essayez un autre mot-clé ou réinitialisez les filtres pour afficher tous les produits.',
       resetFilters: 'Voir tous les produits',
@@ -360,125 +360,135 @@
     return state.lang === 'ar' ? state.store.currencyAr : state.store.currencyFr;
   }
 
-  /* Elegant Watercolor Lilac & Gold SVG Fallback Generator */
+  /* Luxury Fine-Line Gold Engraving 4:5 SVG Fallback Generator */
   function getCategoryVectorPath(kind, gold, goldDeep, accent) {
+    const sw = '1.25';
     switch (kind) {
       case 'packs':
         return `
-          <rect x="64" y="62" width="72" height="52" rx="6" fill="none" stroke="${gold}" stroke-width="4" stroke-linejoin="round"/>
-          <rect x="58" y="48" width="84" height="16" rx="4" fill="none" stroke="${gold}" stroke-width="4" stroke-linejoin="round"/>
-          <line x1="100" y1="48" x2="100" y2="114" stroke="${goldDeep}" stroke-width="3.5"/>
-          <path d="M100 48c-12-20-30-16-24-4 4 8 18 6 24 4zm0 0c12-20 30-16 24-4-4 8-18 6-24 4z" fill="none" stroke="${gold}" stroke-width="3.5" stroke-linejoin="round"/>
-          <circle cx="100" cy="48" r="3" fill="${accent}"/>
+          <rect x="74" y="122" width="92" height="72" rx="4" fill="none" stroke="${gold}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <rect x="66" y="102" width="108" height="22" rx="3" fill="none" stroke="${gold}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <line x1="120" y1="102" x2="120" y2="194" stroke="${goldDeep}" stroke-width="${sw}"/>
+          <line x1="74" y1="158" x2="166" y2="158" stroke="${gold}" stroke-width="0.9" stroke-opacity="0.55"/>
+          <path d="M120 102c-16-24-38-20-30-6 5 9 22 7 30 6zm0 0c16-24 38-20 30-6-5 9-22 7-30 6z" fill="none" stroke="${gold}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <circle cx="120" cy="102" r="2.2" fill="${accent}" opacity="0.65"/>
         `;
       case 'favors':
         return `
-          <path d="M72 68h56l8 42a8 8 0 0 1-8 9H72a8 8 0 0 1-8-9l8-42z" fill="none" stroke="${gold}" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M84 68c0-18 32-18 32 0" fill="none" stroke="${goldDeep}" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M100 80l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9L87 89l9-1 4-8z" fill="${gold}" opacity="0.85"/>
-          <path d="M84 54l16 14 16-14" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+          <path d="M84 128h72l10 56a8 8 0 0 1-8 9H82a8 8 0 0 1-8-9l10-56z" fill="none" stroke="${gold}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <path d="M98 128c0-26 44-26 44 0" fill="none" stroke="${goldDeep}" stroke-width="${sw}" stroke-linecap="round"/>
+          <path d="M120 144l3.5 7.5 8.5 1-6.2 5.8 1.6 8.2-7.4-4-7.4 4 1.6-8.2-6.2-5.8 8.5-1z" fill="none" stroke="${gold}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <path d="M100 108c10 10 30 10 40 0" fill="none" stroke="${gold}" stroke-width="0.9" stroke-dasharray="2 3"/>
         `;
       case 'soutenance':
         return `
-          <polygon points="100,44 146,66 100,88 54,66" fill="none" stroke="${gold}" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M72 76v22c0 8 12.5 15 28 15s28-7 28-15V76" fill="none" stroke="${goldDeep}" stroke-width="3.8" stroke-linecap="round"/>
-          <path d="M140 70v32" stroke="${gold}" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="140" cy="106" r="4.5" fill="${accent}"/>
+          <polygon points="120,96 176,122 120,148 64,122" fill="none" stroke="${gold}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <path d="M86 134v28c0 10 15 18 34 18s34-8 34-18v-28" fill="none" stroke="${goldDeep}" stroke-width="${sw}" stroke-linecap="round"/>
+          <path d="M168 126v40" stroke="${gold}" stroke-width="${sw}" stroke-linecap="round"/>
+          <path d="M164 168l4 10 4-10z" fill="none" stroke="${goldDeep}" stroke-width="1"/>
+          <circle cx="120" cy="122" r="2.2" fill="${accent}" opacity="0.6"/>
         `;
       case 'frames':
         return `
-          <rect x="62" y="42" width="76" height="76" rx="8" fill="none" stroke="${gold}" stroke-width="4"/>
-          <rect x="72" y="52" width="56" height="56" rx="4" fill="none" stroke="${goldDeep}" stroke-width="2.2" stroke-dasharray="4 3"/>
-          <path d="M107 66a15 15 0 1 0 0 28 12 12 0 1 1 0-28z" fill="${gold}" opacity="0.9"/>
-          <circle cx="114" cy="72" r="2.2" fill="${accent}"/>
+          <rect x="74" y="88" width="92" height="114" rx="5" fill="none" stroke="${gold}" stroke-width="${sw}"/>
+          <rect x="85" y="99" width="70" height="92" rx="2" fill="none" stroke="${goldDeep}" stroke-width="0.9" stroke-opacity="0.75"/>
+          <path d="M128 126a19 19 0 1 0 0 38 15 15 0 1 1 0-38z" fill="none" stroke="${gold}" stroke-width="${sw}"/>
+          <path d="M136 128l1.6 3.5 3.8.4-2.8 2.6.8 3.8-3.4-1.9-3.4 1.9.8-3.8-2.8-2.6 3.8-.4z" fill="none" stroke="${goldDeep}" stroke-width="0.9"/>
         `;
       case 'parties':
         return `
-          <ellipse cx="86" cy="64" rx="16" ry="20" fill="none" stroke="${gold}" stroke-width="3.6"/>
-          <ellipse cx="118" cy="72" rx="14" ry="18" fill="none" stroke="${goldDeep}" stroke-width="3.6"/>
-          <path d="M86 84c-2 12 4 20 8 30M118 90c-2 10-8 16-12 24" fill="none" stroke="${gold}" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M110 42l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${accent}" opacity="0.75"/>
-          <circle cx="64" cy="88" r="2.5" fill="${gold}"/>
+          <ellipse cx="102" cy="120" rx="22" ry="28" fill="none" stroke="${gold}" stroke-width="${sw}"/>
+          <ellipse cx="144" cy="132" rx="19" ry="24" fill="none" stroke="${goldDeep}" stroke-width="${sw}"/>
+          <path d="M102 148c-4 18 6 28 12 44M144 156c-4 14-12 22-18 36" fill="none" stroke="${gold}" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M136 88l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="none" stroke="${gold}" stroke-width="1"/>
+          <circle cx="76" cy="158" r="2" fill="${goldDeep}" opacity="0.7"/>
         `;
       case 'gifts':
         return `
-          <path d="M100 50c-12 0-20 8-20 18 0 12 12 20 20 20s20-8 20-20c0-10-8-18-20-18z" fill="none" stroke="${gold}" stroke-width="3.8"/>
-          <path d="M100 56c-6 4-8 12-2 18 6 6 12-2 8-10" fill="none" stroke="${goldDeep}" stroke-width="3" stroke-linecap="round"/>
-          <path d="M100 88v28" stroke="${gold}" stroke-width="3.8" stroke-linecap="round"/>
-          <path d="M100 102c-10-2-18-10-18-16 8 0 16 6 18 16zm0 4c10-2 18-10 18-16-8 0-16 6-18 16z" fill="none" stroke="${goldDeep}" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M120 96c-18 0-28 12-28 26 0 18 16 28 28 28s28-10 28-28c0-14-10-26-28-26z" fill="none" stroke="${gold}" stroke-width="${sw}"/>
+          <path d="M120 105c-9 6-11 18-3 26 8 8 17-3 11-14" fill="none" stroke="${goldDeep}" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M120 150v48" stroke="${gold}" stroke-width="${sw}" stroke-linecap="round"/>
+          <path d="M120 166c-14-3-24-12-24-21 11 0 21 8 24 21zm0 6c14-3 24-12 24-21-11 0-21 8-24 21z" fill="none" stroke="${goldDeep}" stroke-width="${sw}" stroke-linejoin="round"/>
         `;
       case 'covers':
         return `
-          <rect x="68" y="42" width="64" height="76" rx="6" fill="none" stroke="${gold}" stroke-width="4"/>
-          <line x1="82" y1="42" x2="82" y2="118" stroke="${goldDeep}" stroke-width="3"/>
-          <line x1="94" y1="66" x2="120" y2="66" stroke="${gold}" stroke-width="3" stroke-linecap="round"/>
-          <line x1="94" y1="78" x2="116" y2="78" stroke="${gold}" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-          <path d="M112 42v20l5-4 5 4V42" fill="${accent}" opacity="0.75"/>
+          <rect x="80" y="90" width="80" height="106" rx="4" fill="none" stroke="${gold}" stroke-width="${sw}"/>
+          <line x1="96" y1="90" x2="96" y2="196" stroke="${goldDeep}" stroke-width="${sw}"/>
+          <line x1="108" y1="126" x2="146" y2="126" stroke="${gold}" stroke-width="1" stroke-linecap="round"/>
+          <line x1="108" y1="142" x2="140" y2="142" stroke="${gold}" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+          <path d="M134 90v28l6-5 6 5V90" fill="none" stroke="${goldDeep}" stroke-width="${sw}"/>
         `;
       case 'business':
         return `
-          <rect x="52" y="52" width="96" height="58" rx="7" fill="none" stroke="${gold}" stroke-width="4"/>
-          <rect x="66" y="66" width="24" height="24" rx="3" fill="none" stroke="${goldDeep}" stroke-width="3"/>
-          <rect x="73" y="73" width="10" height="10" fill="${accent}" opacity="0.75"/>
-          <line x1="102" y1="70" x2="134" y2="70" stroke="${gold}" stroke-width="3" stroke-linecap="round"/>
-          <line x1="102" y1="82" x2="128" y2="82" stroke="${gold}" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-          <line x1="102" y1="94" x2="120" y2="94" stroke="${gold}" stroke-width="2.6" stroke-linecap="round" opacity="0.5"/>
+          <rect x="64" y="108" width="112" height="72" rx="5" fill="none" stroke="${gold}" stroke-width="${sw}"/>
+          <rect x="78" y="122" width="32" height="32" rx="2" fill="none" stroke="${goldDeep}" stroke-width="${sw}"/>
+          <rect x="87" y="131" width="14" height="14" fill="none" stroke="${gold}" stroke-width="1"/>
+          <line x1="122" y1="128" x2="162" y2="128" stroke="${gold}" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="122" y1="142" x2="156" y2="142" stroke="${gold}" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+          <line x1="122" y1="156" x2="144" y2="156" stroke="${gold}" stroke-width="0.9" stroke-linecap="round" opacity="0.5"/>
         `;
       case 'education':
         return `
-          <path d="M100 54c-14-8-30-6-40 2v52c10-8 26-10 40-2 14-8 30-6 40 2V56c-10-8-26-10-40-2z" fill="none" stroke="${gold}" stroke-width="3.8" stroke-linejoin="round"/>
-          <line x1="100" y1="54" x2="100" y2="106" stroke="${goldDeep}" stroke-width="3"/>
-          <path d="M100 32l2.5 5.5 6 .5-4.5 4 1.3 6-5.3-3-5.3 3 1.3-6-4.5-4 6-.5z" fill="${accent}" opacity="0.78"/>
+          <path d="M120 112c-18-10-38-8-52 3v68c14-10 34-12 52-3 18-9 38-7 52 3v-68c-14-11-34-13-52-3z" fill="none" stroke="${gold}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <line x1="120" y1="112" x2="120" y2="180" stroke="${goldDeep}" stroke-width="${sw}"/>
+          <path d="M120 82l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.4-6.2 3.4 1.4-7-5.2-4.8 7-.8z" fill="none" stroke="${goldDeep}" stroke-width="1.1"/>
         `;
       case 'packaging':
         return `
-          <path d="M68 62h64l6 52H62l6-52z" fill="none" stroke="${gold}" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M84 62c0-18 32-18 32 0" fill="none" stroke="${goldDeep}" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M100 84l14 14-14 10-14-10z" fill="none" stroke="${accent}" stroke-width="2.6" stroke-linejoin="round" opacity="0.8"/>
-          <circle cx="100" cy="91" r="2.2" fill="${gold}"/>
+          <path d="M80 120h80l8 74H72l8-74z" fill="none" stroke="${gold}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <path d="M100 120c0-24 40-24 40 0" fill="none" stroke="${goldDeep}" stroke-width="${sw}" stroke-linecap="round"/>
+          <path d="M120 144l14 14-14 12-14-12z" fill="none" stroke="${gold}" stroke-width="1" stroke-linejoin="round"/>
+          <circle cx="120" cy="153" r="2" fill="${goldDeep}" opacity="0.7"/>
         `;
       case 'logo':
       default:
         return `
-          <path d="M100 72c-10-22-38-34-46-16-6 14 6 28 24 30-14 5-20 20-12 28 10 10 28-2 34-22 6 20 24 32 34 22 8-8 2-23-12-28 18-2 30-16 24-30-8-18-36-6-46 16z" fill="${gold}" fill-opacity="0.25" stroke="${gold}" stroke-width="3.6" stroke-linejoin="round"/>
-          <path d="M100 54v52" stroke="${accent}" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M100 54c-4-10-10-14-15-13M100 54c4-10 10-14 15-13" fill="none" stroke="${goldDeep}" stroke-width="2.8" stroke-linecap="round"/>
-          <circle cx="78" cy="70" r="3" fill="${goldDeep}" opacity="0.7"/>
-          <circle cx="122" cy="70" r="3" fill="${goldDeep}" opacity="0.7"/>
+          <path d="M120 144c-14-30-50-44-60-20-8 18 8 38 32 40-18 6-26 26-16 36 13 13 36-3 44-29 8 26 31 42 44 29 10-10 2-30-16-36 24-2 40-22 32-40-10-24-46-10-60 20z" fill="none" stroke="${gold}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <path d="M120 116v74" stroke="${accent}" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          <path d="M120 116c-5-14-14-20-20-18M120 116c5-14 14-20 20-18" fill="none" stroke="${goldDeep}" stroke-width="1.1" stroke-linecap="round"/>
+          <circle cx="92" cy="142" r="2.2" fill="none" stroke="${goldDeep}" stroke-width="0.9"/>
+          <circle cx="148" cy="142" r="2.2" fill="none" stroke="${goldDeep}" stroke-width="0.9"/>
         `;
     }
   }
 
   function buildSvgFallbackDataUrl(kind, theme, labelText) {
     const isDark = theme === 'dark';
-    const bgStart = isDark ? '#26163A' : '#F4EBF9';
-    const bgEnd = isDark ? '#321E4B' : '#E5D7EE';
-    const wash = isDark ? '#462B66' : '#D3BEE5';
-    const gold = isDark ? '#DCBE8D' : '#C9A76E';
-    const goldDeep = isDark ? '#E8CFA2' : '#8B6830';
-    const accent = isDark ? '#FAF8FD' : '#2B0F3F';
-    const textCol = isDark ? '#E8CFA2' : '#8B6830';
+    const bgStart = isDark ? '#170E22' : '#FCFBF9';
+    const bgEnd = isDark ? '#231631' : '#F4EEF8';
+    const wash = isDark ? '#322048' : '#E9DDF2';
+    const gold = isDark ? '#DFC392' : '#B89356';
+    const goldDeep = isDark ? '#ECD5AB' : '#8C6A32';
+    const accent = isDark ? '#FAF6F0' : '#261036';
 
     const iconMarkup = getCategoryVectorPath(kind, gold, goldDeep, accent);
-    const safeLabel = labelText ? escapeHtml(String(labelText).slice(0, 14)) : '';
     const isCompact = kind === 'logo';
-    const labelSvg = (!isCompact && safeLabel)
-      ? `<text x="100" y="136" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="11" font-weight="700" fill="${textCol}" letter-spacing="0.6">${safeLabel}</text>`
+    const monogramSvg = !isCompact
+      ? `<text x="120" y="256" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="600" fill="${goldDeep}" letter-spacing="4" opacity="0.8">PD</text>`
+      : '';
+    const safeLabel = (!isCompact && labelText) ? escapeHtml(String(labelText).slice(0, 10)) : '';
+    const codeSvg = safeLabel
+      ? `<text x="120" y="272" text-anchor="middle" font-family="Plus Jakarta Sans, Tajawal, sans-serif" font-size="8.5" font-weight="500" fill="${gold}" letter-spacing="1.6" opacity="0.72">${safeLabel}</text>`
       : '';
 
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="200" height="150">
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
       <defs>
         <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="${bgStart}"/>
           <stop offset="100%" stop-color="${bgEnd}"/>
         </linearGradient>
       </defs>
-      <rect width="200" height="150" fill="url(#bg)"/>
-      <circle cx="38" cy="30" r="36" fill="${wash}" opacity="0.5"/>
-      <circle cx="170" cy="126" r="42" fill="${wash}" opacity="0.45"/>
-      <rect x="8" y="8" width="184" height="134" rx="12" fill="none" stroke="${gold}" stroke-opacity="0.32" stroke-width="1.5"/>
+      <rect width="240" height="300" fill="url(#bg)"/>
+      <circle cx="52" cy="64" r="56" fill="${wash}" opacity="0.42"/>
+      <circle cx="192" cy="230" r="64" fill="${wash}" opacity="0.38"/>
+      <rect x="12" y="12" width="216" height="276" rx="6" fill="none" stroke="${gold}" stroke-opacity="0.28" stroke-width="0.9"/>
+      <rect x="18" y="18" width="204" height="264" rx="4" fill="none" stroke="${gold}" stroke-opacity="0.16" stroke-width="0.75"/>
+      <circle cx="120" cy="40" r="1.4" fill="${gold}" opacity="0.55"/>
+      <line x1="94" y1="40" x2="112" y2="40" stroke="${gold}" stroke-opacity="0.35" stroke-width="0.8"/>
+      <line x1="128" y1="40" x2="146" y2="40" stroke="${gold}" stroke-opacity="0.35" stroke-width="0.8"/>
       ${iconMarkup}
-      ${labelSvg}
+      ${monogramSvg}
+      ${codeSvg}
     </svg>`;
 
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
@@ -740,34 +750,24 @@
     `).join('');
   }
 
-  /* Rendering: Horizontal Category Pills */
+  /* Rendering: Textual Category Tabs */
   function renderCategoriesStrip() {
     const container = document.getElementById('category-pills');
     if (!container) return;
 
     const allBtn = `
-      <button type="button" class="cat-pill ${state.category === 'all' ? 'active' : ''}" data-cat="all">
-        <span class="cat-avatar">
-          <img src="images/brand/logo.webp" alt="${escapeHtml(t().allCategories)}" data-fb-kind="logo" data-fb-label="">
-        </span>
-        <span class="cat-label">${escapeHtml(t().allCategories)}</span>
-      </button>
+      <button type="button" role="tab" aria-selected="${state.category === 'all' ? 'true' : 'false'}" class="cat-tab ${state.category === 'all' ? 'active' : ''}" data-cat="all">${escapeHtml(t().allCategories)}</button>
     `;
 
     const catBtns = state.categories.map((cat) => {
       const name = getCategoryName(cat);
+      const active = state.category === cat.id;
       return `
-        <button type="button" class="cat-pill ${state.category === cat.id ? 'active' : ''}" data-cat="${escapeHtml(cat.id)}">
-          <span class="cat-avatar">
-            <img src="${escapeHtml(cat.icon || 'images/brand/logo.webp')}" alt="${escapeHtml(name)}" data-fb-kind="${escapeHtml(cat.id)}" data-fb-label="">
-          </span>
-          <span class="cat-label">${escapeHtml(name)}</span>
-        </button>
+        <button type="button" role="tab" aria-selected="${active ? 'true' : 'false'}" class="cat-tab ${active ? 'active' : ''}" data-cat="${escapeHtml(cat.id)}">${escapeHtml(name)}</button>
       `;
     }).join('');
 
     container.innerHTML = allBtn + catBtns;
-    attachInlineImgFallbacks(container);
   }
 
   /* Rendering: Category Bottom Sheet List */
@@ -913,19 +913,18 @@
     chipsContainer.innerHTML = chips.join('');
   }
 
-  /* Rendering: Single Product Card */
+  /* Rendering: Gallery / Magazine 4:5 Product Card */
   function buildProductCardHtml(product) {
     const isFav = state.favorites.includes(product.id);
     const name = getProductName(product);
     const badge = getProductBadge(product);
-    const lead = getProductLead(product);
     const priceLabel = getProductPriceLabel(product);
     const imgSrc = getProductImage(product);
     const isQuickAdd = product.priceType === 'fixed' && !product.variants;
-    const ctaText = isQuickAdd ? t().addToCart : t().customize;
-    const ctaIcon = isQuickAdd
-      ? `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`
-      : `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>`;
+    const actionLabel = isQuickAdd ? t().addToCart : t().customize;
+    const actionIcon = isQuickAdd
+      ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`
+      : `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.2 13H4.8L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>`;
 
     return `
       <article class="product-card" data-product-id="${escapeHtml(product.id)}">
@@ -947,25 +946,23 @@
             aria-label="${isFav ? 'Remove from favorites' : 'Add to favorites'}"
             aria-pressed="${isFav ? 'true' : 'false'}"
           >
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
             </svg>
           </button>
+          <button
+            type="button"
+            class="card-quick-btn ${isQuickAdd ? 'cta-add' : 'cta-customize'}"
+            data-action="${isQuickAdd ? 'quick-add' : 'open-modal'}"
+            data-id="${escapeHtml(product.id)}"
+            aria-label="${escapeHtml(actionLabel)}"
+            title="${escapeHtml(actionLabel)}"
+          >${actionIcon}</button>
         </div>
 
         <div class="card-body">
-          <div class="card-meta-row">
-            <span class="product-code">#${escapeHtml(product.id)}</span>
-            ${lead ? `<span class="card-lead"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>${escapeHtml(lead)}</span>` : ''}
-          </div>
           <h3 class="card-title" data-action="open-modal" data-id="${escapeHtml(product.id)}">${escapeHtml(name)}</h3>
           <p class="card-price">${escapeHtml(priceLabel)}</p>
-          <button
-            type="button"
-            class="card-cta ${isQuickAdd ? 'cta-add' : 'cta-customize'}"
-            data-action="${isQuickAdd ? 'quick-add' : 'open-modal'}"
-            data-id="${escapeHtml(product.id)}"
-          >${ctaIcon}<span>${escapeHtml(ctaText)}</span></button>
         </div>
       </article>
     `;
@@ -1066,6 +1063,11 @@
       state.priceMin !== null ||
       state.priceMax !== null;
     document.getElementById('promo-banner')?.classList.toggle('hidden', state.view !== 'home' || hasActiveQuery);
+
+    const searchDot = document.getElementById('search-dot');
+    if (searchDot) {
+      searchDot.classList.toggle('hidden', state.search.trim().length === 0);
+    }
 
     const filterCountBadge = document.getElementById('filter-count-badge');
     const advFilterCount = getActiveAdvancedFilterCount();
@@ -1617,9 +1619,31 @@
       document.getElementById('catalog-view')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Instant Search
+    // Collapsible Search Drawer toggle
+    const searchDrawer = document.getElementById('search-drawer');
+    const searchToggleBtn = document.getElementById('search-toggle-btn');
     const searchInput = document.getElementById('search-input');
     const searchClear = document.getElementById('search-clear');
+
+    const toggleSearchDrawer = (forceOpen) => {
+      if (!searchDrawer) return;
+      const shouldOpen = typeof forceOpen === 'boolean'
+        ? forceOpen
+        : searchDrawer.classList.contains('hidden');
+      searchDrawer.classList.toggle('hidden', !shouldOpen);
+      searchToggleBtn?.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      if (shouldOpen) {
+        setTimeout(() => searchInput?.focus({ preventScroll: true }), 40);
+      }
+    };
+
+    searchToggleBtn?.addEventListener('click', () => toggleSearchDrawer());
+    document.getElementById('search-drawer-close')?.addEventListener('click', () => toggleSearchDrawer(false));
+    document.getElementById('drawer-filter-btn')?.addEventListener('click', () => {
+      renderFilterSheet();
+      openOverlay('filter-sheet');
+    });
+
     searchInput?.addEventListener('input', (e) => {
       state.search = e.target.value;
       state.visibleCount = ITEMS_PER_PAGE;
@@ -1731,9 +1755,9 @@
       closeOverlay('filter-sheet');
     });
 
-    // Category horizontal pills
+    // Category textual tabs
     document.getElementById('category-pills')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('.cat-pill');
+      const btn = e.target.closest('.cat-tab');
       if (!btn) return;
       state.category = btn.dataset.cat || 'all';
       state.view = 'home';
@@ -1838,13 +1862,12 @@
         } else if (action === 'quick-add') {
           e.stopPropagation();
           addToCart(id, 0, 1, 'lilac', '');
-          const labelSpan = trigger.querySelector('span');
-          const prevText = labelSpan ? labelSpan.textContent : '';
+          const prevSvg = trigger.innerHTML;
           trigger.classList.add('is-added');
-          if (labelSpan) labelSpan.textContent = t().addedShort;
+          trigger.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
           setTimeout(() => {
             trigger.classList.remove('is-added');
-            if (labelSpan) labelSpan.textContent = prevText;
+            trigger.innerHTML = prevSvg;
           }, 1100);
         } else if (action === 'open-modal') {
           openProductModal(id);
@@ -1887,7 +1910,11 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const hadOpenOverlay = Boolean(document.querySelector('.overlay:not(.hidden)'));
         ['product-modal', 'category-sheet', 'filter-sheet', 'cart-drawer'].forEach(closeOverlay);
+        if (!hadOpenOverlay && searchDrawer && !searchDrawer.classList.contains('hidden')) {
+          toggleSearchDrawer(false);
+        }
       }
     });
 
