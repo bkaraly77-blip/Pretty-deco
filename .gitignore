@@ -1,0 +1,16 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Drafts & Office review files (keep repo lightweight)
+*.docx
+*.xlsx
+*.pdf
+~$*
+
+# Logs & temporary files
+*.log
+tmp/

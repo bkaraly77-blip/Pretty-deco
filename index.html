@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pretty Deco | ديكور، توزيعات وهدايا مخصصة — سيق، معسكر</title>
+  <meta name="description" content="Pretty Deco (@pretty_deco6) — متجر توزيعات، باقات تخرج، إطارات مخصصة، ورد ساتان وهدايا في سيق، ولاية معسكر. الطلب مباشرة عبر واتساب.">
+  <meta name="theme-color" content="#2B0F3F">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Pretty Deco | توزيعات وديكور وهدايا مخصصة">
+  <meta property="og:description" content="اكتشف 54 منتجاً مخصصاً للمناسبات: باقات جاهزة، توزيعات، تخرج ومناقشة، إطارات، ديكور حفلات وورد ساتان — سيق، ولاية معسكر.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pretty-deco.netlify.app">
+
+  <!-- Gold butterfly SVG favicon (avoids /favicon.ico 404) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23EFE2F5' stroke='%23C9A76E' stroke-width='2'/%3E%3Cpath d='M32 30c-4-9-16-14-20-7-3 5 2 12 10 13-6 2-9 9-5 13 4 4 12-1 15-9 3 8 11 13 15 9 4-4 1-11-5-13 8-1 13-8 10-13-4-7-16-2-20 7z' fill='%23C9A76E' stroke='%238B6830' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cline x1='32' y1='22' x2='32' y2='45' stroke='%232B0F3F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Restore saved theme & language before first paint -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('prettyDeco_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var savedLang = localStorage.getItem('prettyDeco_lang');
+        if (savedLang === 'fr') {
+          document.documentElement.lang = 'fr';
+          document.documentElement.dir = 'ltr';
+        } else {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Cairo & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Bar -->
+    <header class="topbar" id="topbar">
+      <button type="button" class="brand-btn" id="brand-home-btn" aria-label="Pretty Deco Home">
+        <span class="brand-logo-wrap">
+          <img
+            id="brand-logo-img"
+            src="images/brand/logo.webp"
+            alt="Pretty Deco"
+            width="38"
+            height="38"
+          >
+        </span>
+        <span class="brand-meta">
+          <span class="brand-name">Pretty Deco</span>
+          <span class="brand-handle">@pretty_deco6</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <a
+          class="icon-btn whatsapp-top-btn"
+          id="top-whatsapp-btn"
+          href="https://wa.me/213696158591"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          title="WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle theme"
+          title="Toggle theme"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="lang-btn"
+          id="lang-toggle"
+          aria-label="Switch language"
+        >FR</button>
+      </div>
+    </header>
+
+    <main class="main-content" id="main-content">
+      <!-- Search & Filter Row -->
+      <section class="search-bar-section" aria-label="Search">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            autocomplete="off"
+            placeholder="ابحث بالاسم أو الكود (FR-01)..."
+          >
+          <button
+            type="button"
+            id="search-clear"
+            class="search-clear hidden"
+            aria-label="Clear search"
+          >×</button>
+        </div>
+
+        <button type="button" id="open-categories-btn" class="filter-btn">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+          <span data-i18n="filterBtn">تصفية</span>
+        </button>
+      </section>
+
+      <!-- Promo Banner -->
+      <section class="promo-banner" aria-label="Promotion">
+        <div class="promo-deco-orb orb-1" aria-hidden="true"></div>
+        <div class="promo-deco-orb orb-2" aria-hidden="true"></div>
+        <div class="promo-content">
+          <div class="promo-badges">
+            <span class="promo-pill" data-i18n="promoLocation">سيق، ولاية معسكر</span>
+            <span class="promo-pill promo-pill-gold" id="promo-count-pill">54 منتجاً متوفراً</span>
+          </div>
+          <h1 class="promo-title" data-i18n="promoTitle">لمسة فاخرة لمناسباتكم السعيدة</h1>
+          <p class="promo-subtitle" data-i18n="promoSubtitle">باقات جاهزة، توزيعات راقية، إطارات مخصصة وورد ساتان — تُصمّم بحب حسب طلبكم قبل 7 أيام من الموعد.</p>
+          <div class="promo-actions">
+            <button type="button" class="promo-cta-btn" id="promo-packs-btn" data-i18n="promoCta">تصفح الباقات الجاهزة</button>
+            <a
+              class="promo-link-btn"
+              id="promo-wa-link"
+              href="https://wa.me/213696158591"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="promoContact"
+            >تواصل عبر واتساب</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Horizontal Category Strip -->
+      <section class="categories-strip" aria-label="Categories">
+        <div class="categories-scroll" id="category-pills"></div>
+      </section>
+
+      <!-- Catalog View -->
+      <section id="catalog-view" class="catalog-view">
+        <!-- Toolbar: Quick Filters, Sort & Active Chips -->
+        <div class="catalog-toolbar">
+          <div class="toolbar-row">
+            <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
+              <button type="button" class="qfilter-chip active" data-quick="all" data-i18n="quickAll">الكل</button>
+              <button type="button" class="qfilter-chip" data-quick="featured" data-i18n="quickFeatured">الأكثر طلباً</button>
+              <button type="button" class="qfilter-chip" data-quick="fixed" data-i18n="quickFixed">سعر ثابت</button>
+              <button type="button" class="qfilter-chip" data-quick="quantity" data-i18n="quickQuantity">حسب الكمية</button>
+            </div>
+
+            <div class="sort-wrap">
+              <label for="sort-select" class="sr-only" data-i18n="sortLabel">الترتيب</label>
+              <select id="sort-select" class="sort-select" aria-label="Sort products">
+                <option value="default" data-i18n="sortDefault">الترتيب الافتراضي</option>
+                <option value="featured" data-i18n="sortFeatured">الأكثر طلباً</option>
+                <option value="price-asc" data-i18n="sortPriceAsc">الأقل سعراً</option>
+                <option value="price-desc" data-i18n="sortPriceDesc">الأعلى سعراً</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="meta-row">
+            <div class="active-filters" id="active-filters"></div>
+            <p class="results-count" id="results-count"></p>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state hidden" id="empty-search-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h2 class="empty-title" data-i18n="emptySearchTitle">لا توجد نتائج مطابقة</h2>
+          <p class="empty-desc" data-i18n="emptySearchDesc">جرّب البحث بكلمة أخرى أو إعادة ضبط الفلاتر لعرض جميع المنتجات.</p>
+          <button type="button" class="btn-primary" id="reset-filters-btn" data-i18n="resetFilters">عرض كل المنتجات</button>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+      </section>
+
+      <!-- Favorites View -->
+      <section id="favorites-view" class="favorites-view hidden" aria-label="Favorites">
+        <div class="section-header-bar">
+          <div>
+            <h2 class="section-title" data-i18n="favTitle">المفضلة</h2>
+            <p class="section-subtitle" id="fav-subtitle"></p>
+          </div>
+          <button type="button" class="btn-outline-sm" id="fav-back-btn" data-i18n="backToAll">عرض كل المنتجات ←</button>
+        </div>
+
+        <div class="product-grid" id="favorites-grid"></div>
+
+        <div class="empty-state hidden" id="favorites-empty">
+          <div class="empty-icon empty-heart" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <h2 class="empty-title" data-i18n="favEmptyTitle">قائمة المفضلة فارغة</h2>
+          <p class="empty-desc" data-i18n="favEmptyDesc">اضغط على أيقونة القلب لحفظ التصاميم التي أعجبتك والرجوع إليها بسهولة.</p>
+          <button type="button" class="btn-primary" id="fav-empty-cta" data-i18n="backToAll">عرض كل المنتجات ←</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Store Conditions, FAQ & Footer -->
+    <footer class="site-footer" id="site-footer">
+      <div class="conditions-grid">
+        <article class="condition-card">
+          <div class="condition-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3 data-i18n="cond1Title">مهلة التحضير</h3>
+          <p data-i18n="cond1Desc">يُرجى الطلب قبل 7 أيام على الأقل من تاريخ المناسبة.</p>
+        </article>
+
+        <article class="condition-card">
+          <div class="condition-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+          </div>
+          <h3 data-i18n="cond2Title">العربون (50%)</h3>
+          <p data-i18n="cond2Desc">يُطلب عربون 50% لتأكيد الطلبيات الكبيرة والكميات.</p>
+        </article>
+
+        <article class="condition-card">
+          <div class="condition-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <h3 data-i18n="cond3Title">الاستلام والتوصيل</h3>
+          <p data-i18n="cond3Desc">الاستلام من سيق / معسكر أو التوصيل بالاتفاق.</p>
+        </article>
+      </div>
+
+      <section class="faq-section" aria-label="FAQ">
+        <h2 class="faq-title" data-i18n="faqTitle">الأسئلة الشائعة</h2>
+        <div class="faq-list" id="faq-list"></div>
+      </section>
+
+      <div class="footer-bottom">
+        <div class="footer-brand">Pretty Deco</div>
+        <p class="footer-meta" data-i18n="footerLocation">سيق، ولاية معسكر • @pretty_deco6</p>
+        <div class="footer-links">
+          <a href="https://wa.me/213696158591" target="_blank" rel="noopener noreferrer" dir="ltr">+213 6 96 15 85 91</a>
+          <span aria-hidden="true">•</span>
+          <a href="https://pretty-deco.netlify.app" target="_blank" rel="noopener noreferrer">pretty-deco.netlify.app</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fixed Bottom Navigation (4 Tabs) -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="nav-tab active" data-tab="home" id="nav-home">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20h14V9.5"></path>
+      </svg>
+      <span data-i18n="navHome">الرئيسية</span>
+    </button>
+
+    <button type="button" class="nav-tab" data-tab="categories" id="nav-categories">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+      </svg>
+      <span data-i18n="navCategories">الأقسام</span>
+    </button>
+
+    <button type="button" class="nav-tab" data-tab="cart" id="nav-cart">
+      <span class="nav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="nav-badge hidden" id="cart-badge">0</span>
+      </span>
+      <span data-i18n="navCart">السلة</span>
+    </button>
+
+    <button type="button" class="nav-tab" data-tab="favorites" id="nav-favorites">
+      <span class="nav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span class="nav-badge hidden" id="fav-badge">0</span>
+      </span>
+      <span data-i18n="navFavorites">المفضلة</span>
+    </button>
+  </nav>
+
+  <!-- Product Detail Modal -->
+  <div class="overlay hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="overlay-backdrop" data-close="product-modal"></div>
+    <div class="modal-card">
+      <button type="button" class="close-btn modal-close-btn" data-close="product-modal" aria-label="Close">×</button>
+
+      <div class="modal-media">
+        <img id="modal-product-img" src="" alt="">
+        <span class="card-badge modal-badge hidden" id="modal-product-badge"></span>
+        <button type="button" class="fav-btn modal-fav-btn" id="modal-fav-btn" aria-label="Favorite">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta-line">
+          <span class="product-code" id="modal-product-code"></span>
+          <span class="lead-time-pill" id="modal-product-lead"></span>
+        </div>
+
+        <h2 class="modal-title" id="modal-product-title"></h2>
+        <p class="modal-price" id="modal-product-price"></p>
+        <p class="modal-desc" id="modal-product-desc"></p>
+
+        <!-- Variants -->
+        <div class="modal-group hidden" id="modal-variants-group">
+          <span class="modal-label" data-i18n="variantLabel">الاختيار</span>
+          <div class="chip-grid" id="modal-variants"></div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="modal-group">
+          <span class="modal-label" data-i18n="qtyLabel">الكمية</span>
+          <div class="chip-grid hidden" id="modal-qty-presets">
+            <button type="button" class="option-chip" data-qty="20">20</button>
+            <button type="button" class="option-chip" data-qty="30">30</button>
+            <button type="button" class="option-chip" data-qty="50">50</button>
+            <button type="button" class="option-chip" data-qty="100">100</button>
+          </div>
+          <div class="stepper">
+            <button type="button" class="stepper-btn" id="qty-dec" aria-label="Decrease">−</button>
+            <input type="number" id="modal-qty-input" class="stepper-input" value="1" min="1" max="1000">
+            <button type="button" class="stepper-btn" id="qty-inc" aria-label="Increase">+</button>
+          </div>
+        </div>
+
+        <!-- Color swatches -->
+        <div class="modal-group">
+          <span class="modal-label"><span data-i18n="colorLabel">اللون المفضّل</span>: <strong id="selected-color-name"></strong></span>
+          <div class="color-swatches" id="modal-colors"></div>
+        </div>
+
+        <!-- Custom Note -->
+        <div class="modal-group">
+          <label for="modal-note-input" class="modal-label" data-i18n="noteLabel">الاسم أو العبارة المطلوبة (اختياري)</label>
+          <textarea
+            id="modal-note-input"
+            class="text-input textarea-input"
+            rows="2"
+            placeholder="مثال: اسم المولود، تاريخ المناسبة..."
+          ></textarea>
+        </div>
+
+        <!-- Actions -->
+        <div class="modal-actions">
+          <button type="button" class="btn-primary btn-block" id="modal-add-cart-btn" data-i18n="addToCart">أضف للسلة</button>
+          <a
+            id="modal-wa-btn"
+            class="btn-whatsapp btn-block"
+            href="https://wa.me/213696158591"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="orderWhatsapp"
+          >طلب مباشر عبر واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Bottom Sheet -->
+  <div class="overlay hidden" id="category-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="overlay-backdrop" data-close="category-sheet"></div>
+    <div class="sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="sheet-title" data-i18n="categoriesTitle">الأقسام</h2>
+        <button type="button" class="close-btn" data-close="category-sheet" aria-label="Close">×</button>
+      </div>
+      <div class="sheet-search-wrap">
+        <input
+          type="search"
+          id="sheet-search-input"
+          class="text-input"
+          autocomplete="off"
+          placeholder="ابحث عن قسم..."
+        >
+      </div>
+      <div class="sheet-list" id="sheet-categories-list"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="overlay hidden" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="overlay-backdrop" data-close="cart-drawer"></div>
+    <div class="drawer-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="cart-title" data-i18n="cartTitle">سلة الطلبات</h2>
+        <button type="button" class="close-btn" data-close="cart-drawer" aria-label="Close">×</button>
+      </div>
+
+      <div class="drawer-scroll">
+        <div id="cart-items-list" class="cart-items-list"></div>
+
+        <div class="empty-state cart-empty hidden" id="cart-empty-state">
+          <p class="empty-title" data-i18n="cartEmptyTitle">السلة فارغة حالياً</p>
+          <p class="empty-desc" data-i18n="cartEmptyDesc">أضف منتجاتك المفضلة وأرسل الطلب مباشرة عبر واتساب.</p>
+        </div>
+
+        <div id="cart-checkout-section" class="cart-checkout-section hidden">
+          <div class="cart-summary-box">
+            <div class="summary-line">
+              <span data-i18n="subtotalFixed">مجموع المنتجات بسعر ثابت</span>
+              <strong id="cart-fixed-total">0 دج</strong>
+            </div>
+            <div class="summary-line hidden" id="cart-est-row">
+              <span data-i18n="subtotalEstimated">تقدير منتجات الكمية / ابتداءً من</span>
+              <strong id="cart-est-total">0 دج</strong>
+            </div>
+            <div class="summary-line hidden" id="cart-quote-row">
+              <span data-i18n="quoteItemsLabel">منتجات حسب الطلب</span>
+              <strong id="cart-quote-count">0</strong>
+            </div>
+            <p class="summary-note" data-i18n="depositNote">ملاحظة: يُطلب عربون 50% للطلبيات الكبيرة والكميات، والسعر النهائي يُؤكَّد عبر واتساب.</p>
+          </div>
+
+          <div class="checkout-fields">
+            <div class="modal-group">
+              <label for="event-date-input" class="modal-label" data-i18n="eventDateLabel">تاريخ المناسبة</label>
+              <input type="date" id="event-date-input" class="text-input">
+              <div class="date-warning hidden" id="date-warning" role="alert">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span data-i18n="dateWarningText">الموعد أقل من 7 أيام. يُرجى تأكيد الإمكانية فوراً عبر واتساب.</span>
+              </div>
+            </div>
+
+            <div class="fields-two-col">
+              <div class="modal-group">
+                <label for="customer-name-input" class="modal-label" data-i18n="customerNameLabel">الاسم الكامل</label>
+                <input type="text" id="customer-name-input" class="text-input" placeholder="الاسم">
+              </div>
+              <div class="modal-group">
+                <label for="customer-city-input" class="modal-label" data-i18n="customerCityLabel">البلدية / الولاية</label>
+                <input type="text" id="customer-city-input" class="text-input" placeholder="سيق، معسكر">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer hidden" id="cart-footer">
+        <a
+          id="whatsapp-checkout-btn"
+          class="btn-whatsapp btn-block"
+          href="https://wa.me/213696158591"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="sendOrderWhatsapp"
+        >إرسال الطلب عبر واتساب</a>
+        <button type="button" class="btn-text-danger" id="clear-cart-btn" data-i18n="clearCart">إفراغ السلة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
