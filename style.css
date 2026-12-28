@@ -1477,6 +1477,12 @@ html[dir="rtl"] .categories-scroll {
   object-fit: cover;
 }
 
+.modal-media img[data-fallback-kind],
+.modal-media img[src^="data:image/svg+xml"] {
+  object-fit: contain;
+  padding: 6px;
+}
+
 .modal-badge {
   top: auto;
   bottom: 10px;
@@ -1718,6 +1724,18 @@ html[dir="rtl"] .categories-scroll {
 .textarea-input {
   resize: vertical;
   min-height: 64px;
+}
+
+input[type="date"] {
+  display: block;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 44px;
+  text-align: start;
 }
 
 /* Sheet & Drawer Headers */
