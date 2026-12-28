@@ -49,7 +49,7 @@
       quickFixed: 'سعر ثابت',
       quickQuantity: 'حسب الكمية',
       sortLabel: 'الترتيب',
-      sortDefault: 'الترتيب الافتراضي',
+      sortDefault: 'افتراضي',
       sortFeatured: 'الأكثر طلباً',
       sortPriceAsc: 'الأقل سعراً',
       sortPriceDesc: 'الأعلى سعراً',
@@ -64,6 +64,15 @@
       favEmptyDesc: 'اضغط على أيقونة القلب لحفظ التصاميم التي أعجبتك والرجوع إليها بسهولة.',
       addToCart: 'أضف للسلة',
       orderWhatsapp: 'طلب مباشر عبر واتساب',
+      orderWhatsappShort: 'واتساب',
+      addedShort: 'تمت الإضافة ✓',
+      loadMoreBtn: (shown, total) => `عرض المزيد (${shown} / ${total})`,
+      allShownLabel: (total) => `تم عرض جميع المنتجات (${total} / ${total})`,
+      contactTitle: 'تواصل معنا',
+      contactHours: 'الرد والطلبات يومياً عبر واتساب وإنستغرام',
+      contactLocation: 'سيق، ولاية معسكر — الجزائر',
+      artisanQuote: 'كل قطعة تُصمَّم بحب وعناية لتليق بأجمل لحظاتكم ✨',
+      totalLabel: 'الإجمالي',
       sendOrderWhatsapp: 'إرسال الطلب عبر واتساب',
       customize: 'اختر التفاصيل',
       categoriesTitle: 'الأقسام',
@@ -164,7 +173,7 @@
       quickFixed: 'Prix fixe',
       quickQuantity: 'Sur quantité',
       sortLabel: 'Trier',
-      sortDefault: 'Tri par défaut',
+      sortDefault: 'Par défaut',
       sortFeatured: 'Populaires',
       sortPriceAsc: 'Prix croissant',
       sortPriceDesc: 'Prix décroissant',
@@ -179,6 +188,15 @@
       favEmptyDesc: 'Appuyez sur le cœur pour sauvegarder vos créations préférées et les retrouver facilement.',
       addToCart: 'Ajouter au panier',
       orderWhatsapp: 'Commander sur WhatsApp',
+      orderWhatsappShort: 'WhatsApp',
+      addedShort: 'Ajouté ✓',
+      loadMoreBtn: (shown, total) => `Charger plus (${shown} / ${total})`,
+      allShownLabel: (total) => `Tous les produits affichés (${total} / ${total})`,
+      contactTitle: 'Contactez-nous',
+      contactHours: 'Commandes et réponses tous les jours sur WhatsApp & Instagram',
+      contactLocation: 'Sig, Wilaya de Mascara — Algérie',
+      artisanQuote: 'Chaque création est réalisée à la main avec soin pour sublimer vos plus beaux moments ✨',
+      totalLabel: 'Total',
       sendOrderWhatsapp: 'Envoyer la commande sur WhatsApp',
       customize: 'Personnaliser',
       categoriesTitle: 'Catégories',
@@ -280,7 +298,7 @@
     sort: 'default',
     search: '',
     sheetSearch: '',
-    page: 1,
+    visibleCount: ITEMS_PER_PAGE,
     favorites: readJsonStorage(STORAGE_KEYS.favs, []),
     cart: readJsonStorage(STORAGE_KEYS.cart, []),
     eventDate: '',
@@ -903,7 +921,11 @@
     const lead = getProductLead(product);
     const priceLabel = getProductPriceLabel(product);
     const imgSrc = getProductImage(product);
-    const ctaText = product.priceType === 'fixed' && !product.variants ? t().addToCart : t().customize;
+    const isQuickAdd = product.priceType === 'fixed' && !product.variants;
+    const ctaText = isQuickAdd ? t().addToCart : t().customize;
+    const ctaIcon = isQuickAdd
+      ? `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`
+      : `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>`;
 
     return `
       <article class="product-card" data-product-id="${escapeHtml(product.id)}">
@@ -934,22 +956,22 @@
         <div class="card-body">
           <div class="card-meta-row">
             <span class="product-code">#${escapeHtml(product.id)}</span>
-            ${lead ? `<span class="card-lead">${escapeHtml(lead)}</span>` : ''}
+            ${lead ? `<span class="card-lead"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>${escapeHtml(lead)}</span>` : ''}
           </div>
           <h3 class="card-title" data-action="open-modal" data-id="${escapeHtml(product.id)}">${escapeHtml(name)}</h3>
           <p class="card-price">${escapeHtml(priceLabel)}</p>
           <button
             type="button"
-            class="card-cta"
-            data-action="${product.priceType === 'fixed' && !product.variants ? 'quick-add' : 'open-modal'}"
+            class="card-cta ${isQuickAdd ? 'cta-add' : 'cta-customize'}"
+            data-action="${isQuickAdd ? 'quick-add' : 'open-modal'}"
             data-id="${escapeHtml(product.id)}"
-          >${escapeHtml(ctaText)}</button>
+          >${ctaIcon}<span>${escapeHtml(ctaText)}</span></button>
         </div>
       </article>
     `;
   }
 
-  /* Rendering: Catalog Grid & Pagination */
+  /* Rendering: Catalog Grid & Progressive Load More */
   function renderCatalog() {
     const grid = document.getElementById('product-grid');
     const emptyState = document.getElementById('empty-search-state');
@@ -958,10 +980,6 @@
 
     const totalAvailable = state.products.filter((p) => p.available !== false).length;
     const filtered = getFilteredProducts();
-    const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
-
-    if (state.page > totalPages) state.page = totalPages;
-    if (state.page < 1) state.page = 1;
 
     renderActiveChips(filtered.length, totalAvailable);
 
@@ -973,24 +991,24 @@
     }
 
     if (emptyState) emptyState.classList.add('hidden');
-    const start = (state.page - 1) * ITEMS_PER_PAGE;
-    const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
+    const shownCount = Math.min(filtered.length, state.visibleCount);
+    const itemsToShow = filtered.slice(0, shownCount);
 
-    grid.innerHTML = pageItems.map(buildProductCardHtml).join('');
+    grid.innerHTML = itemsToShow.map(buildProductCardHtml).join('');
     attachInlineImgFallbacks(grid);
 
     if (pagination) {
-      if (totalPages <= 1) {
-        pagination.innerHTML = '';
-      } else {
-        const btns = [];
-        btns.push(`<button type="button" class="page-btn" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''}>${escapeHtml(t().prevPage)}</button>`);
-        for (let i = 1; i <= totalPages; i += 1) {
-          btns.push(`<button type="button" class="page-btn ${i === state.page ? 'active' : ''}" data-page="${i}" aria-current="${i === state.page ? 'page' : 'false'}">${i}</button>`);
+      const pct = Math.round((shownCount / filtered.length) * 100);
+      const hasMore = shownCount < filtered.length;
+      pagination.innerHTML = `
+        <div class="load-more-track" aria-hidden="true">
+          <div class="load-more-fill" style="width:${pct}%"></div>
+        </div>
+        ${hasMore
+          ? `<button type="button" class="load-more-btn" id="load-more-btn">${escapeHtml(t().loadMoreBtn(shownCount, filtered.length))}</button>`
+          : `<p class="load-more-status">${escapeHtml(t().allShownLabel(filtered.length))}</p>`
         }
-        btns.push(`<button type="button" class="page-btn" data-page="${state.page + 1}" ${state.page === totalPages ? 'disabled' : ''}>${escapeHtml(t().nextPage)}</button>`);
-        pagination.innerHTML = btns.join('');
-      }
+      `;
     }
   }
 
@@ -1038,6 +1056,16 @@
 
     document.getElementById('catalog-view')?.classList.toggle('hidden', state.view !== 'home');
     document.getElementById('favorites-view')?.classList.toggle('hidden', state.view !== 'favorites');
+
+    // Auto-hide promo banner when browsing search/category/filter results
+    const hasActiveQuery =
+      state.category !== 'all' ||
+      state.search.trim().length > 0 ||
+      state.featuredOnly ||
+      state.priceTypes.length > 0 ||
+      state.priceMin !== null ||
+      state.priceMax !== null;
+    document.getElementById('promo-banner')?.classList.toggle('hidden', state.view !== 'home' || hasActiveQuery);
 
     const filterCountBadge = document.getElementById('filter-count-badge');
     const advFilterCount = getActiveAdvancedFilterCount();
@@ -1269,9 +1297,10 @@
 
   function updateModalPriceAndWhatsapp(product) {
     const unitPrice = getSelectedUnitPrice(product, state.modal.variantIndex);
+    const hasVariant = Array.isArray(product.variants) && Boolean(product.variants[state.modal.variantIndex]);
     const priceEl = document.getElementById('modal-product-price');
     if (priceEl) {
-      if (Array.isArray(product.variants) && product.variants[state.modal.variantIndex]) {
+      if (hasVariant) {
         const v = product.variants[state.modal.variantIndex];
         priceEl.textContent = `${v.price} ${currency()}${product.priceType === 'quantity' ? ' / ' + (state.lang === 'ar' ? 'قطعة' : 'pièce') : ''}`;
       } else {
@@ -1279,27 +1308,50 @@
       }
     }
 
+    // Sticky footer live total calculation
+    const breakdownEl = document.getElementById('modal-total-breakdown');
+    const liveTotalEl = document.getElementById('modal-live-total');
+    if (breakdownEl && liveTotalEl) {
+      if (typeof unitPrice === 'number') {
+        const prefix = (!hasVariant && product.priceType === 'starting')
+          ? (state.lang === 'ar' ? 'ابتداءً من ' : 'Dès ')
+          : '';
+        breakdownEl.textContent = `${prefix}${formatMoney(unitPrice)} × ${state.modal.qty}`;
+        liveTotalEl.textContent = formatMoney(unitPrice * state.modal.qty);
+      } else {
+        breakdownEl.textContent = `${t().qtyLabel}: ${state.modal.qty}`;
+        liveTotalEl.textContent = t().quoteText;
+      }
+      liveTotalEl.classList.remove('is-pulsing');
+      void liveTotalEl.offsetWidth;
+      liveTotalEl.classList.add('is-pulsing');
+    }
+
     const waBtn = document.getElementById('modal-wa-btn');
     if (waBtn) {
       const note = (document.getElementById('modal-note-input')?.value || '').trim();
-      const variant = Array.isArray(product.variants) ? product.variants[state.modal.variantIndex] : null;
+      const variant = hasVariant ? product.variants[state.modal.variantIndex] : null;
       const lines = state.lang === 'ar'
         ? [
-            `السلام عليكم ${state.store.name}، أرغب في طلب:`,
+            `السلام عليكم ${state.store.name} ✨ أرغب في طلب:`,
             `• #${product.id} — ${product.nameAr}`,
             variant ? `• الاختيار: ${variant.labelAr}` : '',
             `• الكمية: ${state.modal.qty}`,
             `• اللون: ${getColorLabel(state.modal.colorId)}`,
-            typeof unitPrice === 'number' ? `• السعر المرجعي: ${unitPrice} دج` : '• السعر: حسب الكمية / الطلب',
+            typeof unitPrice === 'number'
+              ? `• ${t().totalLabel}: ${formatMoney(unitPrice * state.modal.qty)}`
+              : '• السعر: حسب الكمية / الطلب',
             note ? `• ملاحظة: ${note}` : '',
           ]
         : [
-            `Bonjour ${state.store.name}, je souhaite commander :`,
+            `Bonjour ${state.store.name} ✨ Je souhaite commander :`,
             `• #${product.id} — ${product.nameFr}`,
             variant ? `• Option : ${variant.labelFr}` : '',
             `• Quantité : ${state.modal.qty}`,
             `• Couleur : ${getColorLabel(state.modal.colorId)}`,
-            typeof unitPrice === 'number' ? `• Prix indicatif : ${unitPrice} DA` : '• Prix : sur devis',
+            typeof unitPrice === 'number'
+              ? `• ${t().totalLabel} : ${formatMoney(unitPrice * state.modal.qty)}`
+              : '• Prix : sur devis',
             note ? `• Note : ${note}` : '',
           ];
       waBtn.href = buildWhatsappUrl(lines.filter(Boolean).join('\n'));
@@ -1331,6 +1383,12 @@
 
     writeStorage(STORAGE_KEYS.cart, JSON.stringify(state.cart));
     updateBadgesAndNav();
+    const cartBadge = document.getElementById('cart-badge');
+    if (cartBadge) {
+      cartBadge.classList.remove('is-popping');
+      void cartBadge.offsetWidth;
+      cartBadge.classList.add('is-popping');
+    }
     renderCart();
     showToast(t().addedToCart);
   }
@@ -1554,7 +1612,7 @@
     document.getElementById('promo-packs-btn')?.addEventListener('click', () => {
       state.view = 'home';
       state.category = 'packs';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       renderAll();
       document.getElementById('catalog-view')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -1564,7 +1622,7 @@
     const searchClear = document.getElementById('search-clear');
     searchInput?.addEventListener('input', (e) => {
       state.search = e.target.value;
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       if (state.view !== 'home') state.view = 'home';
       searchClear?.classList.toggle('hidden', !state.search);
       updateBadgesAndNav();
@@ -1573,9 +1631,10 @@
 
     searchClear?.addEventListener('click', () => {
       state.search = '';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       if (searchInput) searchInput.value = '';
       searchClear.classList.add('hidden');
+      updateBadgesAndNav();
       renderCatalog();
       searchInput?.focus();
     });
@@ -1592,7 +1651,7 @@
       if (!btn) return;
       state.category = btn.dataset.filterCat || 'all';
       state.view = 'home';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       renderAll();
     });
 
@@ -1604,7 +1663,7 @@
       if (idx === -1) state.priceTypes.push(type);
       else state.priceTypes.splice(idx, 1);
       state.view = 'home';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       renderAll();
     });
 
@@ -1617,7 +1676,7 @@
     document.getElementById('filter-price-min')?.addEventListener('input', (e) => {
       state.priceMin = parseBound(e.target.value);
       state.view = 'home';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       updateBadgesAndNav();
       renderFilterSheet();
       renderCatalog();
@@ -1626,7 +1685,7 @@
     document.getElementById('filter-price-max')?.addEventListener('input', (e) => {
       state.priceMax = parseBound(e.target.value);
       state.view = 'home';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       updateBadgesAndNav();
       renderFilterSheet();
       renderCatalog();
@@ -1649,7 +1708,7 @@
       if (minEl) minEl.value = state.priceMin !== null ? String(state.priceMin) : '';
       if (maxEl) maxEl.value = state.priceMax !== null ? String(state.priceMax) : '';
       state.view = 'home';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       renderAll();
     });
 
@@ -1659,7 +1718,7 @@
       state.priceTypes = [];
       state.priceMin = null;
       state.priceMax = null;
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       const minEl = document.getElementById('filter-price-min');
       const maxEl = document.getElementById('filter-price-max');
       if (minEl) minEl.value = '';
@@ -1678,7 +1737,7 @@
       if (!btn) return;
       state.category = btn.dataset.cat || 'all';
       state.view = 'home';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       renderAll();
     });
 
@@ -1693,7 +1752,7 @@
       if (!btn) return;
       state.category = btn.dataset.sheetCat || 'all';
       state.view = 'home';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       closeOverlay('category-sheet');
       renderAll();
     });
@@ -1716,14 +1775,14 @@
         state.featuredOnly = false;
         state.priceTypes = ['quantity', 'quote'];
       }
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       renderAll();
     });
 
     // Sort select
     document.getElementById('sort-select')?.addEventListener('change', (e) => {
       state.sort = e.target.value || 'default';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       renderCatalog();
     });
 
@@ -1747,7 +1806,7 @@
         if (searchInput) searchInput.value = '';
         searchClear?.classList.add('hidden');
       }
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       renderAll();
     });
 
@@ -1760,7 +1819,7 @@
       state.priceMax = null;
       state.search = '';
       state.sort = 'default';
-      state.page = 1;
+      state.visibleCount = ITEMS_PER_PAGE;
       if (searchInput) searchInput.value = '';
       searchClear?.classList.add('hidden');
       renderAll();
@@ -1779,21 +1838,26 @@
         } else if (action === 'quick-add') {
           e.stopPropagation();
           addToCart(id, 0, 1, 'lilac', '');
+          const labelSpan = trigger.querySelector('span');
+          const prevText = labelSpan ? labelSpan.textContent : '';
+          trigger.classList.add('is-added');
+          if (labelSpan) labelSpan.textContent = t().addedShort;
+          setTimeout(() => {
+            trigger.classList.remove('is-added');
+            if (labelSpan) labelSpan.textContent = prevText;
+          }, 1100);
         } else if (action === 'open-modal') {
           openProductModal(id);
         }
       });
     });
 
-    // Pagination
+    // Progressive Load More
     document.getElementById('pagination')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-page]');
-      if (!btn || btn.disabled) return;
-      const next = Number(btn.dataset.page);
-      if (Number.isNaN(next) || next === state.page) return;
-      state.page = next;
+      const btn = e.target.closest('#load-more-btn');
+      if (!btn) return;
+      state.visibleCount += ITEMS_PER_PAGE;
       renderCatalog();
-      document.getElementById('catalog-view')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     // Favorites view back buttons

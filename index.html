@@ -144,7 +144,7 @@
       </section>
 
       <!-- Promo Banner -->
-      <section class="promo-banner" aria-label="Promotion">
+      <section class="promo-banner" id="promo-banner" aria-label="Promotion">
         <div class="promo-deco-orb orb-1" aria-hidden="true"></div>
         <div class="promo-deco-orb orb-2" aria-hidden="true"></div>
         <div class="promo-content">
@@ -175,20 +175,21 @@
 
       <!-- Catalog View -->
       <section id="catalog-view" class="catalog-view">
-        <!-- Toolbar: Quick Filters, Sort & Active Chips -->
+        <!-- Toolbar: Quick Filters, Sort & Count -->
         <div class="catalog-toolbar">
-          <div class="toolbar-row">
-            <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
-              <button type="button" class="qfilter-chip active" data-quick="all" data-i18n="quickAll">الكل</button>
-              <button type="button" class="qfilter-chip" data-quick="featured" data-i18n="quickFeatured">الأكثر طلباً</button>
-              <button type="button" class="qfilter-chip" data-quick="fixed" data-i18n="quickFixed">سعر ثابت</button>
-              <button type="button" class="qfilter-chip" data-quick="quantity" data-i18n="quickQuantity">حسب الكمية</button>
-            </div>
+          <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
+            <button type="button" class="qfilter-chip active" data-quick="all" data-i18n="quickAll">الكل</button>
+            <button type="button" class="qfilter-chip" data-quick="featured" data-i18n="quickFeatured">الأكثر طلباً</button>
+            <button type="button" class="qfilter-chip" data-quick="fixed" data-i18n="quickFixed">سعر ثابت</button>
+            <button type="button" class="qfilter-chip" data-quick="quantity" data-i18n="quickQuantity">حسب الكمية</button>
+          </div>
 
+          <div class="sort-count-row">
+            <p class="results-count" id="results-count"></p>
             <div class="sort-wrap">
               <label for="sort-select" class="sr-only" data-i18n="sortLabel">الترتيب</label>
               <select id="sort-select" class="sort-select" aria-label="Sort products">
-                <option value="default" data-i18n="sortDefault">الترتيب الافتراضي</option>
+                <option value="default" data-i18n="sortDefault">افتراضي</option>
                 <option value="featured" data-i18n="sortFeatured">الأكثر طلباً</option>
                 <option value="price-asc" data-i18n="sortPriceAsc">الأقل سعراً</option>
                 <option value="price-desc" data-i18n="sortPriceDesc">الأعلى سعراً</option>
@@ -196,10 +197,7 @@
             </div>
           </div>
 
-          <div class="meta-row">
-            <div class="active-filters" id="active-filters"></div>
-            <p class="results-count" id="results-count"></p>
-          </div>
+          <div class="active-filters" id="active-filters"></div>
         </div>
 
         <!-- Product Grid -->
@@ -252,35 +250,41 @@
       <div class="conditions-grid">
         <article class="condition-card">
           <div class="condition-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
           </div>
-          <h3 data-i18n="cond1Title">مهلة التحضير</h3>
-          <p data-i18n="cond1Desc">يُرجى الطلب قبل 7 أيام على الأقل من تاريخ المناسبة.</p>
+          <div class="condition-text">
+            <h3 data-i18n="cond1Title">مهلة التحضير</h3>
+            <p data-i18n="cond1Desc">يُرجى الطلب قبل 7 أيام على الأقل من تاريخ المناسبة.</p>
+          </div>
         </article>
 
         <article class="condition-card">
           <div class="condition-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="5" width="20" height="14" rx="2"></rect>
               <line x1="2" y1="10" x2="22" y2="10"></line>
             </svg>
           </div>
-          <h3 data-i18n="cond2Title">العربون (50%)</h3>
-          <p data-i18n="cond2Desc">يُطلب عربون 50% لتأكيد الطلبيات الكبيرة والكميات.</p>
+          <div class="condition-text">
+            <h3 data-i18n="cond2Title">العربون (50%)</h3>
+            <p data-i18n="cond2Desc">يُطلب عربون 50% لتأكيد الطلبيات الكبيرة والكميات.</p>
+          </div>
         </article>
 
         <article class="condition-card">
           <div class="condition-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
               <circle cx="12" cy="10" r="3"></circle>
             </svg>
           </div>
-          <h3 data-i18n="cond3Title">الاستلام والتوصيل</h3>
-          <p data-i18n="cond3Desc">الاستلام من سيق / معسكر أو التوصيل بالاتفاق.</p>
+          <div class="condition-text">
+            <h3 data-i18n="cond3Title">الاستلام والتوصيل</h3>
+            <p data-i18n="cond3Desc">الاستلام من سيق / معسكر أو التوصيل بالاتفاق.</p>
+          </div>
         </article>
       </div>
 
@@ -289,14 +293,75 @@
         <div class="faq-list" id="faq-list"></div>
       </section>
 
-      <div class="footer-bottom">
-        <div class="footer-brand">Pretty Deco</div>
-        <p class="footer-meta" data-i18n="footerLocation">سيق، ولاية معسكر • @pretty_deco6</p>
-        <div class="footer-links">
-          <a href="https://wa.me/213696158591" target="_blank" rel="noopener noreferrer" dir="ltr">+213 6 96 15 85 91</a>
-          <span aria-hidden="true">•</span>
-          <a href="https://pretty-deco.netlify.app" target="_blank" rel="noopener noreferrer">pretty-deco.netlify.app</a>
+      <!-- Contact & Social Hub -->
+      <section class="contact-hub" id="contact-hub" aria-label="Contact">
+        <div class="contact-header">
+          <h2 class="contact-title" data-i18n="contactTitle">تواصل معنا</h2>
+          <p class="contact-hours" data-i18n="contactHours">الرد والطلبات يومياً عبر واتساب وإنستغرام</p>
         </div>
+
+        <div class="contact-location-row">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span data-i18n="contactLocation">سيق، ولاية معسكر — الجزائر</span>
+        </div>
+
+        <div class="contact-pills">
+          <a class="contact-pill contact-wa" href="https://wa.me/213696158591" target="_blank" rel="noopener noreferrer">
+            <span class="contact-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </span>
+            <span class="contact-pill-text">
+              <strong>WhatsApp</strong>
+              <span dir="ltr">+213 696 15 85 91</span>
+            </span>
+          </a>
+
+          <a class="contact-pill contact-ig" href="https://instagram.com/pretty_deco6" target="_blank" rel="noopener noreferrer">
+            <span class="contact-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </span>
+            <span class="contact-pill-text">
+              <strong>Instagram</strong>
+              <span dir="ltr">@pretty_deco6</span>
+            </span>
+          </a>
+
+          <a class="contact-pill contact-fb" href="https://www.facebook.com/prettydeco6" target="_blank" rel="noopener noreferrer">
+            <span class="contact-pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </span>
+            <span class="contact-pill-text">
+              <strong>Facebook</strong>
+              <span>Pretty Deco</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Personal Artisanal Signature -->
+      <div class="footer-bottom artisan-signature">
+        <div class="signature-emblem" aria-hidden="true">
+          <svg viewBox="0 0 80 56" width="52" height="36" fill="none">
+            <ellipse cx="40" cy="28" rx="34" ry="22" fill="#EFE2F5" opacity="0.55"/>
+            <path d="M40 27c-6-13-22-20-28-10-4 8 3 17 14 18-8 3-12 12-7 17 6 6 17-1 21-12 4 11 15 18 21 12 5-5 1-14-7-17 11-1 18-10 14-18-6-10-22-3-28 10z" fill="#C9A76E" fill-opacity="0.32" stroke="#C9A76E" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="40" y1="15" x2="40" y2="43" stroke="#8B6830" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M40 15c-2-5-6-7-9-6M40 15c2-5 6-7 9-6" stroke="#8B6830" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="signature-quote" data-i18n="artisanQuote">كل قطعة تُصمَّم بحب وعناية لتليق بأجمل لحظاتكم ✨</p>
+        <div class="footer-brand">Pretty Deco</div>
+        <p class="footer-copy">© Pretty Deco — <span dir="ltr">@pretty_deco6</span> • <a href="https://pretty-deco.netlify.app" target="_blank" rel="noopener noreferrer">pretty-deco.netlify.app</a></p>
       </div>
     </footer>
   </div>
@@ -347,89 +412,101 @@
   <!-- Product Detail Modal -->
   <div class="overlay hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
     <div class="overlay-backdrop" data-close="product-modal"></div>
-    <div class="modal-card">
-      <button type="button" class="close-btn modal-close-btn" data-close="product-modal" aria-label="Close">×</button>
+    <div class="modal-card modal-card-sticky">
+      <div class="modal-scroll">
+        <div class="modal-media">
+          <button type="button" class="close-btn modal-close-btn" data-close="product-modal" aria-label="Close">×</button>
+          <img id="modal-product-img" src="" alt="">
+          <span class="card-badge modal-badge hidden" id="modal-product-badge"></span>
+          <div class="modal-media-actions">
+            <button type="button" class="fav-btn modal-icon-circle" id="modal-share-btn" aria-label="Share product" title="Share">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </button>
+            <button type="button" class="fav-btn modal-icon-circle" id="modal-fav-btn" aria-label="Favorite">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
 
-      <div class="modal-media">
-        <img id="modal-product-img" src="" alt="">
-        <span class="card-badge modal-badge hidden" id="modal-product-badge"></span>
-        <button type="button" class="fav-btn modal-fav-btn" id="modal-fav-btn" aria-label="Favorite">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-        </button>
+        <div class="modal-body">
+          <div class="modal-meta-line">
+            <span class="product-code" id="modal-product-code"></span>
+            <span class="lead-time-pill" id="modal-product-lead"></span>
+          </div>
+
+          <h2 class="modal-title" id="modal-product-title"></h2>
+          <p class="modal-price" id="modal-product-price"></p>
+          <p class="modal-desc" id="modal-product-desc"></p>
+
+          <!-- Variants -->
+          <div class="modal-group hidden" id="modal-variants-group">
+            <span class="modal-label" data-i18n="variantLabel">الاختيار</span>
+            <div class="chip-grid" id="modal-variants"></div>
+          </div>
+
+          <!-- Quantity -->
+          <div class="modal-group">
+            <span class="modal-label" data-i18n="qtyLabel">الكمية</span>
+            <div class="chip-grid hidden" id="modal-qty-presets">
+              <button type="button" class="option-chip" data-qty="20">20</button>
+              <button type="button" class="option-chip" data-qty="30">30</button>
+              <button type="button" class="option-chip" data-qty="50">50</button>
+              <button type="button" class="option-chip" data-qty="100">100</button>
+            </div>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="qty-dec" aria-label="Decrease">−</button>
+              <input type="number" id="modal-qty-input" class="stepper-input" value="1" min="1" max="1000">
+              <button type="button" class="stepper-btn" id="qty-inc" aria-label="Increase">+</button>
+            </div>
+          </div>
+
+          <!-- Color swatches -->
+          <div class="modal-group">
+            <span class="modal-label"><span data-i18n="colorLabel">اللون المفضّل</span>: <strong id="selected-color-name"></strong></span>
+            <div class="color-swatches" id="modal-colors"></div>
+          </div>
+
+          <!-- Custom Note -->
+          <div class="modal-group">
+            <label for="modal-note-input" class="modal-label" data-i18n="noteLabel">الاسم أو العبارة المطلوبة (اختياري)</label>
+            <textarea
+              id="modal-note-input"
+              class="text-input textarea-input"
+              rows="2"
+              placeholder="مثال: اسم المولود، تاريخ المناسبة..."
+            ></textarea>
+          </div>
+        </div>
       </div>
 
-      <div class="modal-body">
-        <div class="modal-meta-line">
-          <span class="product-code" id="modal-product-code"></span>
-          <span class="lead-time-pill" id="modal-product-lead"></span>
+      <!-- Sticky Modal Action Footer -->
+      <div class="modal-footer" id="modal-footer">
+        <div class="modal-total-row">
+          <span class="modal-total-breakdown" id="modal-total-breakdown"></span>
+          <strong class="modal-live-total" id="modal-live-total"></strong>
         </div>
-
-        <h2 class="modal-title" id="modal-product-title"></h2>
-        <p class="modal-price" id="modal-product-price"></p>
-        <p class="modal-desc" id="modal-product-desc"></p>
-
-        <!-- Variants -->
-        <div class="modal-group hidden" id="modal-variants-group">
-          <span class="modal-label" data-i18n="variantLabel">الاختيار</span>
-          <div class="chip-grid" id="modal-variants"></div>
-        </div>
-
-        <!-- Quantity -->
-        <div class="modal-group">
-          <span class="modal-label" data-i18n="qtyLabel">الكمية</span>
-          <div class="chip-grid hidden" id="modal-qty-presets">
-            <button type="button" class="option-chip" data-qty="20">20</button>
-            <button type="button" class="option-chip" data-qty="30">30</button>
-            <button type="button" class="option-chip" data-qty="50">50</button>
-            <button type="button" class="option-chip" data-qty="100">100</button>
-          </div>
-          <div class="stepper">
-            <button type="button" class="stepper-btn" id="qty-dec" aria-label="Decrease">−</button>
-            <input type="number" id="modal-qty-input" class="stepper-input" value="1" min="1" max="1000">
-            <button type="button" class="stepper-btn" id="qty-inc" aria-label="Increase">+</button>
-          </div>
-        </div>
-
-        <!-- Color swatches -->
-        <div class="modal-group">
-          <span class="modal-label"><span data-i18n="colorLabel">اللون المفضّل</span>: <strong id="selected-color-name"></strong></span>
-          <div class="color-swatches" id="modal-colors"></div>
-        </div>
-
-        <!-- Custom Note -->
-        <div class="modal-group">
-          <label for="modal-note-input" class="modal-label" data-i18n="noteLabel">الاسم أو العبارة المطلوبة (اختياري)</label>
-          <textarea
-            id="modal-note-input"
-            class="text-input textarea-input"
-            rows="2"
-            placeholder="مثال: اسم المولود، تاريخ المناسبة..."
-          ></textarea>
-        </div>
-
-        <!-- Actions -->
-        <div class="modal-actions">
-          <button type="button" class="btn-primary btn-block" id="modal-add-cart-btn" data-i18n="addToCart">أضف للسلة</button>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn-primary modal-add-btn" id="modal-add-cart-btn" data-i18n="addToCart">أضف للسلة</button>
           <a
             id="modal-wa-btn"
-            class="btn-whatsapp btn-block"
+            class="btn-whatsapp modal-wa-compact"
             href="https://wa.me/213696158591"
             target="_blank"
             rel="noopener noreferrer"
-            data-i18n="orderWhatsapp"
-          >طلب مباشر عبر واتساب</a>
-          <button type="button" class="btn-share btn-block" id="modal-share-btn">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3"></circle>
-              <circle cx="6" cy="12" r="3"></circle>
-              <circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
             </svg>
-            <span data-i18n="shareProduct">مشاركة المنتج</span>
-          </button>
+            <span data-i18n="orderWhatsappShort">واتساب</span>
+          </a>
         </div>
       </div>
     </div>

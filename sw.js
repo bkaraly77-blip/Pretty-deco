@@ -1,5 +1,5 @@
 /* Pretty Deco — Lightweight Service Worker (Phase 2 PWA) */
-const CACHE_NAME = 'pretty-deco-v2';
+const CACHE_NAME = 'pretty-deco-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
