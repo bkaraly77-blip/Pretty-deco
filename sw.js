@@ -1,10 +1,10 @@
-/* Pretty Deco — Lightweight Service Worker (Phase 2 PWA) */
-const CACHE_NAME = 'pretty-deco-v4';
+/* Pretty Deco — Lightweight Service Worker (v5: Network-First HTML/CSS/JS/JSON) */
+const CACHE_NAME = 'pretty-deco-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css',
-  './app.js',
+  './style.css?v=5',
+  './app.js?v=5',
   './products.json',
   './manifest.json',
   './icon.svg',
@@ -37,12 +37,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const pathname = url.pathname.toLowerCase();
   const isNavigation = request.mode === 'navigate';
   const isNetworkFirst =
     isNavigation ||
-    url.pathname === '/' ||
-    url.pathname.endsWith('/index.html') ||
-    url.pathname.endsWith('/products.json');
+    pathname === '/' ||
+    pathname.endsWith('.html') ||
+    pathname.endsWith('.css') ||
+    pathname.endsWith('.js') ||
+    pathname.endsWith('.json');
 
   if (isNetworkFirst) {
     event.respondWith(
@@ -65,17 +68,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First for static assets (never cache 404 responses so future .webp images appear instantly)
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
-    })
-  );
+  // Cache-First for image assets (.webp, .png, .svg, etc.) — never cache 404s
+  const isImageAsset = /\.(webp|png|jpe?g|svg|gif|ico|avif)$/.test(pathname);
+  if (isImageAsset) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        });
+      })
+    );
+  }
 });
