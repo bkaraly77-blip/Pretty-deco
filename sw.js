@@ -1,10 +1,10 @@
-/* Pretty Deco — Lightweight Service Worker (v6: Network-First HTML/CSS/JS/JSON) */
-const CACHE_NAME = 'pretty-deco-v6';
+/* Pretty Deco — Lightweight Service Worker (v7: Network-First HTML/CSS/JS/JSON) */
+const CACHE_NAME = 'pretty-deco-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=6',
-  './app.js?v=6',
+  './style.css?v=7',
+  './app.js?v=7',
   './products.json',
   './manifest.json',
   './icon.svg',

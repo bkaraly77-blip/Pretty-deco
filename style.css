@@ -768,6 +768,46 @@ html[dir="rtl"] .categories-scroll {
   gap: 2px;
 }
 
+.skeleton-card {
+  pointer-events: none;
+}
+
+.skeleton-media {
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(110deg, var(--bg-wash-soft) 25%, var(--bg-wash-mid) 50%, var(--bg-wash-soft) 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.3s ease-in-out infinite;
+}
+
+.skeleton-line {
+  height: 11px;
+  border-radius: var(--radius-full);
+  background: var(--bg-wash-mid);
+  margin-top: 8px;
+  width: 78%;
+}
+
+.skeleton-line.short {
+  width: 44%;
+  margin-top: 5px;
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.sheet-empty-state {
+  margin: 8px 4px;
+  padding: 24px 14px;
+}
+
+.sheet-empty-state .empty-desc {
+  margin-bottom: 0;
+}
+
 .card-title {
   margin: 0;
   font-size: 0.86rem;
@@ -1950,6 +1990,8 @@ input[type="date"] {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .cart-remove-btn {
@@ -1964,6 +2006,8 @@ input[type="date"] {
 .cart-item-meta {
   font-size: 0.72rem;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .cart-item-bottom {
@@ -2128,11 +2172,36 @@ input[type="date"] {
   font-size: 0.82rem;
   font-weight: 600;
   box-shadow: 0 12px 28px rgba(17, 10, 24, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   text-align: center;
+  overflow: hidden;
+  animation: toastPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast-msg {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  animation: toastPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast-action-btn {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  padding: 4px 12px;
+  background: var(--gold-main);
+  color: #261036;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+[data-theme="dark"] .toast-action-btn {
+  background: #110A18;
+  color: #DFC392;
 }
 
 [data-theme="dark"] .toast {
@@ -2148,6 +2217,18 @@ input[type="date"] {
   to {
     opacity: 1;
     transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 380px) {
+  .fields-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 520px) {
+  .modal-media {
+    height: 112px;
   }
 }
 

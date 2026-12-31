@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <div class="app-shell">
@@ -118,6 +118,7 @@
             id="search-input"
             class="search-input"
             autocomplete="off"
+            maxlength="80"
             placeholder="ابحث بالاسم أو الكود (FR-01)..."
           >
           <button
@@ -440,7 +441,7 @@
             </div>
             <div class="stepper">
               <button type="button" class="stepper-btn" id="qty-dec" aria-label="Decrease">−</button>
-              <input type="number" id="modal-qty-input" class="stepper-input" value="1" min="1" max="1000">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" id="modal-qty-input" class="stepper-input" value="1" maxlength="4" autocomplete="off">
               <button type="button" class="stepper-btn" id="qty-inc" aria-label="Increase">+</button>
             </div>
           </div>
@@ -458,6 +459,7 @@
               id="modal-note-input"
               class="text-input textarea-input"
               rows="2"
+              maxlength="160"
               placeholder="مثال: اسم المولود، تاريخ المناسبة..."
             ></textarea>
           </div>
@@ -537,11 +539,11 @@
           <div class="price-range-grid">
             <div class="modal-group">
               <label for="filter-price-min" class="modal-label" data-i18n="priceMinLabel">الحد الأدنى</label>
-              <input type="number" id="filter-price-min" class="text-input" min="0" inputmode="numeric" placeholder="20">
+              <input type="text" id="filter-price-min" class="text-input" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="20">
             </div>
             <div class="modal-group">
               <label for="filter-price-max" class="modal-label" data-i18n="priceMaxLabel">الحد الأقصى</label>
-              <input type="number" id="filter-price-max" class="text-input" min="0" inputmode="numeric" placeholder="2000">
+              <input type="text" id="filter-price-max" class="text-input" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="2000">
             </div>
           </div>
           <div class="price-presets-row" id="price-presets">
@@ -575,8 +577,15 @@
         <div id="cart-items-list" class="cart-items-list"></div>
 
         <div class="empty-state cart-empty hidden" id="cart-empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 7h12l1.2 13H4.8L6 7z"></path>
+              <path d="M9 7a3 3 0 0 1 6 0"></path>
+            </svg>
+          </div>
           <p class="empty-title" data-i18n="cartEmptyTitle">السلة فارغة حالياً</p>
           <p class="empty-desc" data-i18n="cartEmptyDesc">أضف منتجاتك المفضلة وأرسل الطلب مباشرة عبر واتساب.</p>
+          <button type="button" class="btn-primary" id="cart-empty-cta" data-i18n="cartEmptyCta">تصفح المنتجات</button>
         </div>
 
         <div id="cart-checkout-section" class="cart-checkout-section hidden">
@@ -613,11 +622,11 @@
             <div class="fields-two-col">
               <div class="modal-group">
                 <label for="customer-name-input" class="modal-label" data-i18n="customerNameLabel">الاسم الكامل</label>
-                <input type="text" id="customer-name-input" class="text-input" placeholder="الاسم">
+                <input type="text" id="customer-name-input" class="text-input" maxlength="60" placeholder="الاسم">
               </div>
               <div class="modal-group">
                 <label for="customer-city-input" class="modal-label" data-i18n="customerCityLabel">البلدية / الولاية</label>
-                <input type="text" id="customer-city-input" class="text-input" placeholder="سيق، معسكر">
+                <input type="text" id="customer-city-input" class="text-input" maxlength="60" placeholder="سيق، معسكر">
               </div>
             </div>
           </div>
@@ -648,6 +657,6 @@
   <!-- Toast Feedback -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
