@@ -172,6 +172,9 @@
       footerHelpLink: 'مساعدة / بلّغ عن مشكلة',
       footerHelpWaText: 'السلام عليكم Pretty Deco، أحتاج مساعدة أو أود الإبلاغ عن مشكلة في الموقع.',
       footerPrivacy: 'لا نستخدم ملفات تعريف ارتباط إعلانية — تبقى السلة والمفضلة على جهازك فقط، وتُرسل الطلبات مباشرة عبر واتساب.',
+      prevPhoto: 'الصورة السابقة',
+      nextPhoto: 'الصورة التالية',
+      galleryPhotoAlt: (name, idx, total) => `${name} — صورة ${idx} من ${total}`,
     },
     fr: {
       pageTitle: 'Pretty Deco | Déco, dragées et cadeaux personnalisés — Sig, Mascara',
@@ -308,6 +311,9 @@
       footerHelpLink: 'Aide / Signaler un problème',
       footerHelpWaText: 'Bonjour Pretty Deco, j’ai besoin d’aide ou je souhaite signaler un problème sur la boutique.',
       footerPrivacy: 'Aucun cookie publicitaire — votre panier et vos favoris restent uniquement sur votre appareil, et les commandes sont envoyées directement via WhatsApp.',
+      prevPhoto: 'Photo précédente',
+      nextPhoto: 'Photo suivante',
+      galleryPhotoAlt: (name, idx, total) => `${name} — photo ${idx} sur ${total}`,
     },
   };
 
@@ -344,6 +350,7 @@
       variantIndex: 0,
       qty: 1,
       colorId: 'lilac',
+      imageIndex: 0,
     },
   };
 
@@ -731,6 +738,17 @@
   }
 
   /* Product Helpers */
+  function getProductImages(product) {
+    if (!product) return [];
+    if (Array.isArray(product.images)) {
+      const cleaned = product.images.filter((u) => typeof u === 'string' && u.trim().length > 0);
+      if (cleaned.length > 0) return cleaned;
+    }
+    return typeof product.image === 'string' && product.image.trim().length > 0
+      ? [product.image]
+      : [];
+  }
+
   function getProductImage(product) {
     if (!product) return '';
     return product.image || (Array.isArray(product.images) ? product.images[0] : '') || '';
@@ -1164,12 +1182,16 @@
     const badge = getProductBadge(product);
     const priceLabel = getProductPriceLabel(product);
     const imgSrc = getProductImage(product);
+    const imgCount = getProductImages(product).length;
     const imgLoading = typeof index === 'number' && index < 2 ? 'eager' : 'lazy';
     const isQuickAdd = product.priceType === 'fixed' && !product.variants;
     const actionLabel = isQuickAdd ? t().addToCart : t().customize;
     const actionIcon = isQuickAdd
       ? QUICK_ADD_PLUS_SVG
       : `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.2 13H4.8L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>`;
+    const galleryPillHtml = imgCount > 1
+      ? `<span class="card-gallery-pill" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"></rect><path d="M7 5V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2"></path></svg><span>${escapeHtml(imgCount)}</span></span>`
+      : '';
 
     return `
       <article class="product-card" data-product-id="${escapeHtml(product.id)}">
@@ -1185,6 +1207,7 @@
             data-fb-label="${escapeHtml(product.id)}"
           >
           ${badge ? `<span class="card-badge">${escapeHtml(badge)}</span>` : ''}
+          ${galleryPillHtml}
           <button
             type="button"
             class="fav-btn ${isFav ? 'is-fav' : ''}"
@@ -1515,6 +1538,7 @@
     state.modal.variantIndex = 0;
     state.modal.qty = product.priceType === 'quantity' ? 20 : 1;
     state.modal.colorId = 'lilac';
+    state.modal.imageIndex = 0;
 
     const noteInput = document.getElementById('modal-note-input');
     if (noteInput) noteInput.value = getModalNoteDraft(productId);
@@ -1530,13 +1554,116 @@
     return product.price;
   }
 
+  function renderModalGallery(product) {
+    const mediaEl = document.getElementById('modal-media');
+    const imgEl = document.getElementById('modal-product-img');
+    const prevBtn = document.getElementById('modal-gallery-prev');
+    const nextBtn = document.getElementById('modal-gallery-next');
+    const counterEl = document.getElementById('modal-gallery-counter');
+    const thumbsEl = document.getElementById('modal-gallery-thumbs');
+    if (!imgEl) return;
+
+    const images = getProductImages(product);
+    const hasGallery = images.length > 1;
+    const safeIdx = hasGallery
+      ? ((state.modal.imageIndex % images.length) + images.length) % images.length
+      : 0;
+    state.modal.imageIndex = safeIdx;
+
+    const name = getProductName(product);
+    const activeSrc = images[safeIdx] || getProductImage(product);
+    applyImageWithFallback(imgEl, activeSrc, product.category, product.id);
+    imgEl.alt = hasGallery ? t().galleryPhotoAlt(name, safeIdx + 1, images.length) : name;
+
+    mediaEl?.classList.toggle('has-gallery', hasGallery);
+    prevBtn?.classList.toggle('hidden', !hasGallery);
+    nextBtn?.classList.toggle('hidden', !hasGallery);
+    counterEl?.classList.toggle('hidden', !hasGallery);
+    thumbsEl?.classList.toggle('hidden', !hasGallery);
+
+    if (prevBtn) {
+      prevBtn.setAttribute('aria-label', t().prevPhoto);
+      prevBtn.title = t().prevPhoto;
+    }
+    if (nextBtn) {
+      nextBtn.setAttribute('aria-label', t().nextPhoto);
+      nextBtn.title = t().nextPhoto;
+    }
+
+    if (!thumbsEl) return;
+    thumbsEl.textContent = '';
+
+    if (!hasGallery) {
+      if (counterEl) counterEl.textContent = '';
+      return;
+    }
+
+    if (counterEl) {
+      counterEl.textContent = `${safeIdx + 1} / ${images.length}`;
+    }
+
+    const frag = document.createDocumentFragment();
+    images.forEach((src, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `modal-thumb-btn${i === safeIdx ? ' is-active' : ''}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', i === safeIdx ? 'true' : 'false');
+      btn.setAttribute('aria-label', t().galleryPhotoAlt(name, i + 1, images.length));
+      btn.dataset.galleryIndex = String(i);
+
+      const thumbImg = document.createElement('img');
+      thumbImg.alt = '';
+      thumbImg.width = 48;
+      thumbImg.height = 60;
+      thumbImg.decoding = 'async';
+      applyImageWithFallback(thumbImg, src, product.category, product.id);
+
+      btn.appendChild(thumbImg);
+      frag.appendChild(btn);
+    });
+    thumbsEl.appendChild(frag);
+  }
+
+  function setModalGalleryIndex(nextIndex) {
+    const product = state.products.find((p) => p.id === state.modal.productId);
+    if (!product) return;
+    const images = getProductImages(product);
+    if (images.length <= 1) return;
+
+    const idx = ((nextIndex % images.length) + images.length) % images.length;
+    state.modal.imageIndex = idx;
+
+    const imgEl = document.getElementById('modal-product-img');
+    const counterEl = document.getElementById('modal-gallery-counter');
+    const thumbsEl = document.getElementById('modal-gallery-thumbs');
+    const name = getProductName(product);
+
+    if (imgEl) {
+      applyImageWithFallback(imgEl, images[idx], product.category, product.id);
+      imgEl.alt = t().galleryPhotoAlt(name, idx + 1, images.length);
+    }
+    if (counterEl) {
+      counterEl.textContent = `${idx + 1} / ${images.length}`;
+    }
+    if (thumbsEl) {
+      const thumbBtns = thumbsEl.querySelectorAll('.modal-thumb-btn');
+      thumbBtns.forEach((btn, i) => {
+        const active = i === idx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active && typeof btn.scrollIntoView === 'function') {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
+      });
+    }
+  }
+
   function updateModalContent() {
     const product = state.products.find((p) => p.id === state.modal.productId);
     if (!product) return;
 
-    const imgEl = document.getElementById('modal-product-img');
-    applyImageWithFallback(imgEl, getProductImage(product), product.category, product.id);
-    imgEl.alt = getProductName(product);
+    renderModalGallery(product);
 
     const badgeEl = document.getElementById('modal-product-badge');
     const badgeText = getProductBadge(product);
@@ -2349,6 +2476,21 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const modalEl = document.getElementById('product-modal');
+        const activeTag = document.activeElement?.tagName;
+        const isFormField = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+        if (state.modal.productId && modalEl && !modalEl.classList.contains('hidden') && !isFormField) {
+          const product = state.products.find((p) => p.id === state.modal.productId);
+          if (product && getProductImages(product).length > 1) {
+            e.preventDefault();
+            const isRtl = state.lang === 'ar';
+            const delta = e.key === 'ArrowRight' ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1);
+            setModalGalleryIndex(state.modal.imageIndex + delta);
+          }
+        }
+        return;
+      }
       if (e.key === 'Escape') {
         if (state.historyOverlays.length > 0) {
           const topId = state.historyOverlays[state.historyOverlays.length - 1];
@@ -2380,6 +2522,49 @@
     }
 
     // Modal controls
+    document.getElementById('modal-gallery-prev')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setModalGalleryIndex(state.modal.imageIndex - 1);
+    });
+
+    document.getElementById('modal-gallery-next')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setModalGalleryIndex(state.modal.imageIndex + 1);
+    });
+
+    document.getElementById('modal-gallery-thumbs')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-gallery-index]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.galleryIndex);
+      if (Number.isInteger(idx)) setModalGalleryIndex(idx);
+    });
+
+    // Touch swipe on modal gallery (RTL/LTR coherent)
+    const modalMediaEl = document.getElementById('modal-media');
+    if (modalMediaEl) {
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swipeActive = false;
+      modalMediaEl.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        swipeActive = true;
+      }, { passive: true });
+      modalMediaEl.addEventListener('touchend', (e) => {
+        if (!swipeActive || !e.changedTouches || e.changedTouches.length === 0) return;
+        swipeActive = false;
+        const product = state.products.find((p) => p.id === state.modal.productId);
+        if (!product || getProductImages(product).length <= 1) return;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+        const isRtl = document.documentElement.dir === 'rtl';
+        const delta = isRtl ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+        setModalGalleryIndex(state.modal.imageIndex + delta);
+      }, { passive: true });
+    }
+
     document.getElementById('modal-share-btn')?.addEventListener('click', () => {
       shareCurrentProduct();
     });

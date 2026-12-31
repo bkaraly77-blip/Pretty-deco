@@ -14,7 +14,7 @@
 
   <!-- Open Graph / Social -->
   <meta property="og:title" content="Pretty Deco | توزيعات وديكور وهدايا مخصصة">
-  <meta property="og:description" content="اكتشف 54 منتجاً مخصصاً للمناسبات: باقات جاهزة، توزيعات، تخرج ومناقشة، إطارات، ديكور حفلات وورد ساتان — سيق، ولاية معسكر.">
+  <meta property="og:description" content="اكتشف 53 منتجاً مخصصاً للمناسبات: باقات جاهزة، توزيعات، تخرج ومناقشة، إطارات، ديكور حفلات وورد ساتان — سيق، ولاية معسكر.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pretty-deco.netlify.app/">
   <meta property="og:site_name" content="Pretty Deco">
@@ -28,7 +28,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pretty Deco | توزيعات وديكور وهدايا مخصصة">
-  <meta name="twitter:description" content="اكتشف 54 منتجاً مخصصاً للمناسبات: باقات جاهزة، توزيعات، تخرج ومناقشة، إطارات، ديكور حفلات وورد ساتان — سيق، ولاية معسكر.">
+  <meta name="twitter:description" content="اكتشف 53 منتجاً مخصصاً للمناسبات: باقات جاهزة، توزيعات، تخرج ومناقشة، إطارات، ديكور حفلات وورد ساتان — سيق، ولاية معسكر.">
   <meta name="twitter:image" content="https://pretty-deco.netlify.app/og-image.png">
 
   <!-- Favicons (ICO, PNG & SVG) -->
@@ -63,7 +63,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <div class="app-shell">
@@ -154,7 +154,7 @@
     <main class="main-content" id="main-content">
       <!-- Editorial Boutique Hero -->
       <section class="editorial-hero" id="promo-banner" aria-label="Vitrine">
-        <p class="hero-eyebrow" id="promo-count-pill">سيق، ولاية معسكر • 54 قطعة</p>
+        <p class="hero-eyebrow" id="promo-count-pill">سيق، ولاية معسكر • 53 قطعة</p>
         <h1 class="hero-title" data-i18n="promoTitle">لمسة فاخرة لمناسباتكم السعيدة</h1>
         <button type="button" class="hero-cta" id="promo-packs-btn" data-i18n="promoCta">اكتشفي الباقات</button>
       </section>
@@ -425,10 +425,21 @@
     <div class="overlay-backdrop" data-close="product-modal"></div>
     <div class="modal-card modal-card-sticky">
       <div class="modal-scroll">
-        <div class="modal-media">
+        <div class="modal-media" id="modal-media">
           <button type="button" class="close-btn modal-close-btn" data-close="product-modal" aria-label="Close">×</button>
           <img id="modal-product-img" src="" alt="" decoding="async">
+          <button type="button" class="modal-gallery-nav modal-gallery-prev hidden" id="modal-gallery-prev" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="modal-gallery-nav modal-gallery-next hidden" id="modal-gallery-next" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
           <span class="card-badge modal-badge hidden" id="modal-product-badge"></span>
+          <span class="modal-gallery-counter hidden" id="modal-gallery-counter" dir="ltr"></span>
           <div class="modal-media-actions">
             <button type="button" class="fav-btn modal-icon-circle" id="modal-share-btn" aria-label="Share product" title="Share">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -446,6 +457,7 @@
             </button>
           </div>
         </div>
+        <div class="modal-gallery-thumbs hidden" id="modal-gallery-thumbs" role="tablist"></div>
 
         <div class="modal-body">
           <div class="modal-meta-line">
@@ -590,7 +602,7 @@
       <div class="filter-sheet-footer">
         <button type="button" class="btn-outline-sm filter-reset-btn" id="filter-reset-btn" data-i18n="resetAllFilters">إعادة ضبط</button>
         <button type="button" class="btn-primary filter-apply-btn" id="filter-apply-btn">
-          <span id="filter-live-count">عرض 54 منتجاً</span>
+          <span id="filter-live-count">عرض 53 منتجاً</span>
         </button>
       </div>
     </div>
@@ -690,6 +702,6 @@
   <!-- Toast Feedback -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

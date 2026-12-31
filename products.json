@@ -84,6 +84,13 @@
       "priceLabelAr": "2000 دج",
       "priceLabelFr": "2000 DA",
       "image": "images/Fr-01.webp",
+      "images": [
+        "images/Fr-01.webp",
+        "images/Jr-01.webp",
+        "images/Jr-02.webp",
+        "images/Jr-02-2.webp",
+        "images/Jr-03.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "باقة جاهزة",
@@ -102,7 +109,14 @@
       "priceType": "fixed",
       "priceLabelAr": "1500 دج",
       "priceLabelFr": "1500 DA",
-      "image": "images/Fr-02.webp",
+      "image": "images/Pr-02.webp",
+      "images": [
+        "images/Pr-02.webp",
+        "images/Cr-03.webp",
+        "images/Cr-03-2.webp",
+        "images/Dr-04.webp",
+        "images/Dr-04-2.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "باقة جاهزة",
@@ -122,6 +136,12 @@
       "priceLabelAr": "2000 دج",
       "priceLabelFr": "2000 DA",
       "image": "images/Fr-03.webp",
+      "images": [
+        "images/Fr-03.webp",
+        "images/Br-01.webp",
+        "images/Dr-08.webp",
+        "images/Dr-03-2.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "الأكثر طلباً",
@@ -141,6 +161,12 @@
       "priceLabelAr": "2000 دج",
       "priceLabelFr": "2000 DA",
       "image": "images/Fr-04.webp",
+      "images": [
+        "images/Fr-04.webp",
+        "images/Dr-01.webp",
+        "images/Sr-02.webp",
+        "images/Jr-04.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "باقة جاهزة",
@@ -198,6 +224,10 @@
       "priceLabelAr": "ابتداءً من 200 دج",
       "priceLabelFr": "À partir de 200 DA",
       "image": "images/Dr-02.webp",
+      "images": [
+        "images/Dr-02.webp",
+        "images/Dr-02-2.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "حسب التزيين",
@@ -228,7 +258,11 @@
           "price": 60
         }
       ],
-      "image": "images/Dr-03.webp",
+      "image": "images/Dr-03-2.webp",
+      "images": [
+        "images/Dr-03-2.webp",
+        "images/Dr-03.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "الأكثر طلباً",
@@ -260,6 +294,10 @@
         }
       ],
       "image": "images/Dr-04.webp",
+      "images": [
+        "images/Dr-04.webp",
+        "images/Dr-04-2.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "حسب الكمية",
@@ -298,6 +336,10 @@
       "priceLabelAr": "50 دج / قطعة",
       "priceLabelFr": "50 DA / pièce",
       "image": "images/Dr-06.webp",
+      "images": [
+        "images/Dr-06.webp",
+        "images/Dr-06-2.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "حسب الكمية",
@@ -467,6 +509,13 @@
       "priceLabelAr": "2000 دج",
       "priceLabelFr": "2000 DA",
       "image": "images/Fr-01.webp",
+      "images": [
+        "images/Fr-01.webp",
+        "images/Jr-01.webp",
+        "images/Jr-02.webp",
+        "images/Jr-02-2.webp",
+        "images/Jr-03.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "باقة كاملة",
@@ -517,6 +566,10 @@
         }
       ],
       "image": "images/Jr-02.webp",
+      "images": [
+        "images/Jr-02.webp",
+        "images/Jr-02-2.webp"
+      ],
       "leadTimeAr": "3–5 أيام",
       "leadTimeFr": "3–5 jours",
       "badgeAr": "حسب الكمية",
@@ -605,6 +658,10 @@
       "priceLabelAr": "1200 دج",
       "priceLabelFr": "1200 DA",
       "image": "images/Cr-03.webp",
+      "images": [
+        "images/Cr-03.webp",
+        "images/Cr-03-2.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "3D فاخر",
@@ -739,25 +796,6 @@
       "available": true
     },
     {
-      "id": "PT-05",
-      "category": "parties",
-      "nameAr": "عصي تصوير أهل العروس",
-      "nameFr": "Accessoires Photo Famille Mariée",
-      "descAr": "إكسسوارات تصوير مخصصة لعائلة وأقارب العروس — حسب الكمية",
-      "descFr": "Accessoires photo personnalisés pour la famille de la mariée",
-      "price": null,
-      "priceType": "quote",
-      "priceLabelAr": "حسب الكمية",
-      "priceLabelFr": "Selon quantité",
-      "image": "images/Br-02.webp",
-      "leadTimeAr": "3–5 أيام",
-      "leadTimeFr": "3–5 jours",
-      "badgeAr": "حسب الطلب",
-      "badgeFr": "Sur devis",
-      "featured": false,
-      "available": true
-    },
-    {
       "id": "GF-01",
       "category": "gifts",
       "nameAr": "باقة ورد ساتان (حج / مناسبة)",
@@ -769,6 +807,10 @@
       "priceLabelAr": "ابتداءً من 1000 دج",
       "priceLabelFr": "À partir de 1000 DA",
       "image": "images/Fl-01.webp",
+      "images": [
+        "images/Fl-01.webp",
+        "images/Fl-01-2.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "صنع يدوي",
@@ -951,7 +993,7 @@
           "price": 20
         }
       ],
-      "image": "images/Xr-01.webp",
+      "image": "images/Fr-05.webp",
       "leadTimeAr": "3–5 أيام",
       "leadTimeFr": "3–5 jours",
       "badgeAr": "مشاريع Pro",
@@ -1103,7 +1145,7 @@
       "priceType": "quantity",
       "priceLabelAr": "40 دج / قطعة",
       "priceLabelFr": "40 DA / pièce",
-      "image": "images/Pt-01.webp",
+      "image": "images/Fr-05.webp",
       "leadTimeAr": "3–5 أيام",
       "leadTimeFr": "3–5 jours",
       "badgeAr": "تغليف Pro",
@@ -1141,7 +1183,7 @@
       "priceType": "quantity",
       "priceLabelAr": "20 دج / قطعة",
       "priceLabelFr": "20 DA / pièce",
-      "image": "images/Pt-03.webp",
+      "image": "images/Fr-05.webp",
       "leadTimeAr": "3–5 أيام",
       "leadTimeFr": "3–5 jours",
       "badgeAr": "تغليف Pro",
