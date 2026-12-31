@@ -72,9 +72,39 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# 3. Block internal Markdown files (governance, memory, guides)
+# 3. Block internal Markdown files (explicit paths — Netlify does not support /*.md globs)
 [[redirects]]
-  from = "/*.md"
+  from = "/AGENTS.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/agents.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/PROGRESS.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/progress.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/ANTIGRAVITY_GUIDE.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/antigravity_guide.md"
   to = "/404.html"
   status = 404
   force = true

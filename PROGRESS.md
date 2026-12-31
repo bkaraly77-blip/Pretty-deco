@@ -22,7 +22,7 @@ L'objectif est d'offrir un catalogue élégant, rapide et bilingue (AR/FR) qui c
   - Page `404.html` autonome (Quiet Luxury, AR/RTL & FR/LTR, thème sauvegardé), `canonical`, `robots.txt` et `sitemap.xml`.
   - Footer enrichi : lien discret Aide / Signaler un problème (`#footer-help-wa` pré-rempli AR/FR) et mention confidentialité sobre.
 - **Phase 4 (`v9`) terminé et vérifié sous Chrome headless** :
-  - `netlify.toml` : en-têtes sécurité (`HSTS`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, CSP stricte avec hashes SHA-256 exacts sans `'unsafe-inline'` dans `script-src`), règles `Cache-Control` différenciées (`sw.js`, HTML/JSON, `/images/*` 30j, icônes/OG 7j) et blocage HTTP `404` forcé sur `/*.md`.
+  - `netlify.toml` : en-têtes sécurité (`HSTS`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, CSP stricte avec hashes SHA-256 exacts sans `'unsafe-inline'` dans `script-src`), règles `Cache-Control` différenciées (`sw.js`, HTML/JSON, `/images/*` 30j, icônes/OG 7j) et blocage HTTP `404` forcé explicite pour `/AGENTS.md`, `/PROGRESS.md`, `/ANTIGRAVITY_GUIDE.md` (+ variantes minuscules).
   - Durcissement `app.js` : normalisation stricte du panier `localStorage` (`qty` `1..999`, `variantIndex`, `colorId`, `note`, déduplication), échappement `escapeHtml(item.qty)` et `escapeHtml(v.price)`, `width`/`height` explicites, `decoding="async"`, `loading="eager"` sur les 2 premières cartes.
   - Optimisations légères : 2 italiques inutilisés retirés de Google Fonts, `sw.js` `v9` (`icon-512.png` retiré du pré-cache + `.catch()` `503` sur images hors-ligne), `og-image.png` compressé à **78 Ko** (-80,5 %), `icon-512.png` à **23,8 Ko** (-80,8 %), `.env` / `.env.*` ajoutés à `.gitignore`.
 
@@ -39,7 +39,7 @@ L'objectif est d'offrir un catalogue élégant, rapide et bilingue (AR/FR) qui c
 - `app.js` : état applicatif, i18n AR/FR, recherche tolérante, historique Retour, Undo 5s, brouillons, panier normalisé anti-XSS, images `eager`/`lazy` + dimensions, SVG fallback et liens WhatsApp (`?v=9`).
 - `products.json` : source de données du magasin (métadonnées, 10 catégories, 54 produits, variantes et délais).
 - `sw.js` : Service Worker `pretty-deco-v9` (Network-First code/données, Cache-First images valides, `.catch()` `503` hors-ligne, `icon-512.png` exclu du pré-cache).
-- `netlify.toml` : en-têtes sécurité HTTP + CSP stricte par hashes SHA-256, `Cache-Control` différencié et blocage `404` forcé des `/*.md`.
+- `netlify.toml` : en-têtes sécurité HTTP + CSP stricte par hashes SHA-256, `Cache-Control` différencié et blocage `404` forcé explicite des fichiers `.md` internes.
 - `manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.ico`, `og-image.png` : identité PWA & aperçus sociaux optimisés.
 - `404.html`, `robots.txt`, `sitemap.xml`, `.gitignore` : page d'erreur Netlify, SEO de base et exclusions (dont `.env` / `.env.*`).
 - `AGENTS.md` & `PROGRESS.md` : règles permanentes et mémoire d'avancement du projet.
