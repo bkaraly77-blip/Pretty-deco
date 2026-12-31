@@ -1,6 +1,6 @@
 # PROGRESS.md — État du projet Pretty Deco
 
-> Dernier commit de référence : Phase 3 Lot 2 `62fae95` (`v8`) → **Phase 4 (`v9`, branche `main`)**.
+> Dernier commit de référence : Correctif Netlify `d15a236` (`v9`) → **Lot 1 photos produits `.webp` (30 images, branche `main`)**.
 
 ## 1. Idée et objectif du projet
 Pretty Deco (`@pretty_deco6`, Sig — Wilaya de Mascara) est une boutique vitrine mobile-first pour créations artisanales personnalisées (توزيعات, coffrets, cadres, soutenance, roses en satin, impressions Pro).
@@ -25,6 +25,7 @@ L'objectif est d'offrir un catalogue élégant, rapide et bilingue (AR/FR) qui c
   - `netlify.toml` : en-têtes sécurité (`HSTS`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, CSP stricte avec hashes SHA-256 exacts sans `'unsafe-inline'` dans `script-src`), règles `Cache-Control` différenciées (`sw.js`, HTML/JSON, `/images/*` 30j, icônes/OG 7j) et blocage HTTP `404` forcé explicite pour `/AGENTS.md`, `/PROGRESS.md`, `/ANTIGRAVITY_GUIDE.md` (+ variantes minuscules).
   - Durcissement `app.js` : normalisation stricte du panier `localStorage` (`qty` `1..999`, `variantIndex`, `colorId`, `note`, déduplication), échappement `escapeHtml(item.qty)` et `escapeHtml(v.price)`, `width`/`height` explicites, `decoding="async"`, `loading="eager"` sur les 2 premières cartes.
   - Optimisations légères : 2 italiques inutilisés retirés de Google Fonts, `sw.js` `v9` (`icon-512.png` retiré du pré-cache + `.catch()` `503` sur images hors-ligne), `og-image.png` compressé à **78 Ko** (-80,5 %), `icon-512.png` à **23,8 Ko** (-80,8 %), `.env` / `.env.*` ajoutés à `.gitignore`.
+- **Lot 1 photos produits `.webp` terminé et vérifié sous Chrome headless** : **30/30 images** téléchargées, recadrées au centre **`600×750` (4:5)** et converties en `.webp` (**< 65 Ko** chacune) dans `images/` — **24 images principales** couvrant **25 fiches produits** (`PK-01`/`ST-01` partagent `Fr-01.webp`) + **6 variantes `-2`** (`Dr-02-2`, `Dr-03-2`, `Dr-04-2`, `Dr-06-2`, `Jr-02-2`, `Cr-03-2`). 0 erreur console, 0 violation CSP, 29 fiches restantes sous fallback SVG.
 
 ## 3. Décisions prises et leurs raisons
 - **HTML/CSS/JS Vanilla, zéro dépendance** : légèreté maximale sur réseau mobile 3G/4G, déploiement statique gratuit sur Netlify (`pretty-deco.netlify.app`).
@@ -45,10 +46,10 @@ L'objectif est d'offrir un catalogue élégant, rapide et bilingue (AR/FR) qui c
 - `AGENTS.md` & `PROGRESS.md` : règles permanentes et mémoire d'avancement du projet.
 
 ## 5. Problèmes ouverts / points en attente
-- **Photos produits réelles (`.webp`) manquantes** : `images/` ne contient encore que `images/brand/.gitkeep` (et un dossier vide doublon `image/brand/` existe) ; les fallbacks SVG assurent le rendu en attendant.
+- **Photos produits réelles (`.webp`) restantes** : 24/53 images principales uniques sont en place (25/54 produits couverts + 6 variantes `-2`) ; les **29 produits restants** et les icônes `images/brand/*.webp` utilisent encore les fallbacks SVG en attendant le lot suivant (un dossier vide doublon `image/brand/` existe aussi).
 - **Lien Facebook à confirmer** : `https://www.facebook.com/prettydeco6` dans `index.html` à valider par la propriétaire.
 - **Résidus d'anciennes phases dans `app.js`** : sélecteurs inactifs (`quick-filters`, `brand-logo-img`, `top-whatsapp-btn`, `promo-wa-link`) sans erreur grâce à `?.`, à nettoyer éventuellement plus tard.
 - **Éléments optionnels restants (Tableau B)** : mini-guide 1ʳᵉ visite, statistiques sans cookies, page maintenance saisonnière et Deploy Previews / branche `staging` sur Netlify.
 
 ## 6. Prochaine étape précise
-**Ajout des vraies photos produits `.webp`** : déposer les photos calibrées (`600×750` px, ratio 4:5, `< 65 Ko` par photo) dans `images/` et les icônes catégories (`128×128` px, `< 8 Ko`) dans `images/brand/`, confirmer l'URL Facebook, puis vérifier en conditions réelles les en-têtes Netlify, l'aperçu WhatsApp/Instagram et l'installation PWA mobile.
+**Lot 2 photos produits `.webp`** : déposer les 29 photos principales restantes (`600×750` px, ratio 4:5, `< 65 Ko`) dans `images/` et les icônes catégories (`128×128` px, `< 8 Ko`) dans `images/brand/`, remplacer éventuellement `Dr-03.webp` (filigrane Pinterest visible), confirmer l'URL Facebook et vérifier l'aperçu WhatsApp/Instagram + l'installation PWA mobile.
