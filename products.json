@@ -186,6 +186,11 @@
       "priceLabelAr": "800 دج",
       "priceLabelFr": "800 DA",
       "image": "images/Fr-05.webp",
+      "images": [
+        "images/Fr-05.webp",
+        "images/Pt-02.webp",
+        "images/Pt-03.webp"
+      ],
       "leadTimeAr": "3–5 أيام",
       "leadTimeFr": "3–5 jours",
       "badgeAr": "باقة Pro",
@@ -226,7 +231,8 @@
       "image": "images/Dr-02.webp",
       "images": [
         "images/Dr-02.webp",
-        "images/Dr-02-2.webp"
+        "images/Dr-02-2.webp",
+        "images/Dr-02-3.webp"
       ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
@@ -359,6 +365,10 @@
       "priceLabelAr": "50 دج / قطعة",
       "priceLabelFr": "50 DA / pièce",
       "image": "images/Dr-07.webp",
+      "images": [
+        "images/Dr-07.webp",
+        "images/Dr-07-2.webp"
+      ],
       "leadTimeAr": "5–7 أيام",
       "leadTimeFr": "5–7 jours",
       "badgeAr": "حسب الكمية",
@@ -994,6 +1004,10 @@
         }
       ],
       "image": "images/Fr-05.webp",
+      "images": [
+        "images/Fr-05.webp",
+        "images/Pt-03.webp"
+      ],
       "leadTimeAr": "3–5 أيام",
       "leadTimeFr": "3–5 jours",
       "badgeAr": "مشاريع Pro",
@@ -1183,7 +1197,7 @@
       "priceType": "quantity",
       "priceLabelAr": "20 دج / قطعة",
       "priceLabelFr": "20 DA / pièce",
-      "image": "images/Fr-05.webp",
+      "image": "images/Pt-03.webp",
       "leadTimeAr": "3–5 أيام",
       "leadTimeFr": "3–5 jours",
       "badgeAr": "تغليف Pro",

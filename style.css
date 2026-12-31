@@ -1564,17 +1564,26 @@ html[dir="rtl"] .categories-scroll {
 
 .modal-media {
   position: relative;
-  height: 176px;
   width: 100%;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--bg-wash-soft);
   flex-shrink: 0;
   overflow: hidden;
 }
 
 .modal-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(240px, 44vh, 340px);
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  margin-inline: auto;
+  border-radius: 10px;
 }
 
 .modal-media img[data-fallback-kind],
@@ -1584,19 +1593,7 @@ html[dir="rtl"] .categories-scroll {
 }
 
 .modal-media.has-gallery {
-  height: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   background: var(--bg-wash-soft);
-}
-
-.modal-media.has-gallery #modal-product-img {
-  width: min(100%, 336px);
-  aspect-ratio: 4 / 5;
-  height: auto;
-  object-fit: cover;
-  margin-inline: auto;
 }
 
 .modal-gallery-nav {
@@ -2429,15 +2426,11 @@ input[type="date"] {
 
 @media (max-height: 520px) {
   .modal-media {
-    height: 112px;
+    padding: 6px 10px;
   }
 
-  .modal-media.has-gallery {
-    height: auto;
-  }
-
-  .modal-media.has-gallery #modal-product-img {
-    width: min(100%, 176px);
+  .modal-media img {
+    max-height: 176px;
   }
 }
 
@@ -2506,7 +2499,11 @@ input[type="date"] {
   }
 
   .modal-media {
-    height: 230px;
+    padding: 14px 16px;
+  }
+
+  .modal-media img {
+    max-height: clamp(280px, 48vh, 400px);
   }
 
   .overlay {
