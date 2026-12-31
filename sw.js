@@ -1,10 +1,10 @@
-/* Pretty Deco — Lightweight Service Worker (v9: Network-First HTML/CSS/JS/JSON) */
-const CACHE_NAME = 'pretty-deco-v9';
+/* Pretty Deco — Lightweight Service Worker (v10: Network-First HTML/CSS/JS/JSON) */
+const CACHE_NAME = 'pretty-deco-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=9',
-  './app.js?v=9',
+  './style.css?v=10',
+  './app.js?v=10',
   './products.json',
   './manifest.json',
   './icon.svg',
@@ -77,9 +77,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;
-        return fetch(request)
+        return fetch(request, { cache: 'no-cache' })
           .then((response) => {
-            if (response && response.ok) {
+            const contentType = (response?.headers.get('content-type') || '').toLowerCase();
+            if (response && response.status === 200 && contentType.startsWith('image/')) {
               const copy = response.clone();
               caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
             }
