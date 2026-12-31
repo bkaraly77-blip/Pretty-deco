@@ -1,15 +1,14 @@
-/* Pretty Deco — Lightweight Service Worker (v8: Network-First HTML/CSS/JS/JSON) */
-const CACHE_NAME = 'pretty-deco-v8';
+/* Pretty Deco — Lightweight Service Worker (v9: Network-First HTML/CSS/JS/JSON) */
+const CACHE_NAME = 'pretty-deco-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=8',
-  './app.js?v=8',
+  './style.css?v=9',
+  './app.js?v=9',
   './products.json',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
-  './icon-512.png',
   './apple-touch-icon.png',
   './favicon.ico',
 ];
@@ -78,13 +77,15 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;
-        return fetch(request).then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        });
+        return fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          })
+          .catch(() => new Response('', { status: 503 }));
       })
     );
   }

@@ -14,3 +14,7 @@ desktop.ini
 # Logs & temporary files
 *.log
 tmp/
+
+# Environment & Secrets
+.env
+.env.*

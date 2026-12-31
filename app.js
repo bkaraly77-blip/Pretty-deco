@@ -1019,7 +1019,7 @@
       rows.push(`
         <button type="button" class="sheet-cat-item ${state.category === 'all' ? 'active' : ''}" data-sheet-cat="all">
           <span class="sheet-cat-thumb">
-            <img src="images/brand/logo.webp" alt="${escapeHtml(t().allCategories)}" data-fb-kind="logo" data-fb-label="">
+            <img src="images/brand/logo.webp" alt="${escapeHtml(t().allCategories)}" loading="lazy" decoding="async" data-fb-kind="logo" data-fb-label="">
           </span>
           <span class="sheet-cat-name">${escapeHtml(t().allCategories)}</span>
           <span class="sheet-cat-count">${allCount}</span>
@@ -1038,7 +1038,7 @@
       rows.push(`
         <button type="button" class="sheet-cat-item ${state.category === cat.id ? 'active' : ''}" data-sheet-cat="${escapeHtml(cat.id)}">
           <span class="sheet-cat-thumb">
-            <img src="${escapeHtml(cat.icon || 'images/brand/logo.webp')}" alt="${escapeHtml(getCategoryName(cat))}" data-fb-kind="${escapeHtml(cat.id)}" data-fb-label="">
+            <img src="${escapeHtml(cat.icon || 'images/brand/logo.webp')}" alt="${escapeHtml(getCategoryName(cat))}" loading="lazy" decoding="async" data-fb-kind="${escapeHtml(cat.id)}" data-fb-label="">
           </span>
           <span class="sheet-cat-name">${escapeHtml(getCategoryName(cat))}</span>
           <span class="sheet-cat-count">${count}</span>
@@ -1158,12 +1158,13 @@
   }
 
   /* Rendering: Gallery / Magazine 4:5 Product Card */
-  function buildProductCardHtml(product) {
+  function buildProductCardHtml(product, index = 99) {
     const isFav = state.favorites.includes(product.id);
     const name = getProductName(product);
     const badge = getProductBadge(product);
     const priceLabel = getProductPriceLabel(product);
     const imgSrc = getProductImage(product);
+    const imgLoading = typeof index === 'number' && index < 2 ? 'eager' : 'lazy';
     const isQuickAdd = product.priceType === 'fixed' && !product.variants;
     const actionLabel = isQuickAdd ? t().addToCart : t().customize;
     const actionIcon = isQuickAdd
@@ -1176,7 +1177,9 @@
           <img
             src="${escapeHtml(imgSrc)}"
             alt="${escapeHtml(name)}"
-            loading="lazy"
+            width="400"
+            height="500"
+            loading="${imgLoading}"
             decoding="async"
             data-fb-kind="${escapeHtml(product.category)}"
             data-fb-label="${escapeHtml(product.id)}"
@@ -1287,7 +1290,7 @@
     const shownCount = Math.min(filtered.length, state.visibleCount);
     const itemsToShow = filtered.slice(0, shownCount);
 
-    grid.innerHTML = itemsToShow.map(buildProductCardHtml).join('');
+    grid.innerHTML = itemsToShow.map((p, idx) => buildProductCardHtml(p, idx)).join('');
     attachInlineImgFallbacks(grid);
 
     if (pagination) {
@@ -1323,7 +1326,7 @@
       if (emptyState) emptyState.classList.remove('hidden');
     } else {
       if (emptyState) emptyState.classList.add('hidden');
-      grid.innerHTML = favProducts.map(buildProductCardHtml).join('');
+      grid.innerHTML = favProducts.map((p, idx) => buildProductCardHtml(p, idx)).join('');
       attachInlineImgFallbacks(grid);
     }
   }
@@ -1338,7 +1341,10 @@
     }
 
     const cartBadge = document.getElementById('cart-badge');
-    const cartCount = state.cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+    const cartCount = state.cart.reduce((sum, item) => {
+      const q = Number(item?.qty);
+      return sum + (Number.isFinite(q) && q > 0 ? Math.min(999, Math.round(q)) : 1);
+    }, 0);
     if (cartBadge) {
       cartBadge.textContent = cartCount > 99 ? '99+' : String(cartCount);
       cartBadge.classList.toggle('hidden', cartCount === 0);
@@ -1552,7 +1558,7 @@
       varGroup.classList.remove('hidden');
       varContainer.innerHTML = product.variants.map((v, i) => {
         const label = state.lang === 'ar' ? v.labelAr : v.labelFr;
-        return `<button type="button" class="option-chip ${i === state.modal.variantIndex ? 'active' : ''}" data-variant-index="${i}">${escapeHtml(label)} (${v.price} ${escapeHtml(currency())})</button>`;
+        return `<button type="button" class="option-chip ${i === state.modal.variantIndex ? 'active' : ''}" data-variant-index="${i}">${escapeHtml(label)} (${escapeHtml(v.price)} ${escapeHtml(currency())})</button>`;
       }).join('');
     } else {
       varGroup.classList.add('hidden');
@@ -1776,7 +1782,7 @@
       return `
         <div class="cart-item" data-cart-key="${escapeHtml(item.key)}">
           <div class="cart-item-img">
-            <img src="${escapeHtml(getProductImage(product))}" alt="${escapeHtml(name)}" data-fb-kind="${escapeHtml(product.category)}" data-fb-label="${escapeHtml(product.id)}">
+            <img src="${escapeHtml(getProductImage(product))}" alt="${escapeHtml(name)}" width="60" height="75" loading="lazy" decoding="async" data-fb-kind="${escapeHtml(product.category)}" data-fb-label="${escapeHtml(product.id)}">
           </div>
           <div class="cart-item-info">
             <div class="cart-item-top">
@@ -1787,7 +1793,7 @@
             <div class="cart-item-bottom">
               <div class="mini-stepper">
                 <button type="button" data-cart-action="dec" data-key="${escapeHtml(item.key)}" aria-label="Decrease">−</button>
-                <span>${item.qty}</span>
+                <span>${escapeHtml(item.qty)}</span>
                 <button type="button" data-cart-action="inc" data-key="${escapeHtml(item.key)}" aria-label="Increase">+</button>
               </div>
               <span class="cart-item-price">${escapeHtml(linePriceText)}</span>
@@ -2612,14 +2618,48 @@
       state.categories = Array.isArray(data.categories) ? data.categories : [];
       state.products = Array.isArray(data.products) ? data.products : [];
 
-      // Purge obsolete/invalid product IDs from persisted cart & favorites
-      const validIds = new Set(state.products.map((p) => p.id));
-      const cleanCart = state.cart.filter((item) => item && typeof item.productId === 'string' && validIds.has(item.productId));
-      if (cleanCart.length !== state.cart.length) {
+      // Purge obsolete/invalid product IDs & strictly normalize persisted cart items
+      const productMap = new Map(state.products.map((p) => [p.id, p]));
+      const validColorIds = new Set(COLOR_OPTIONS.map((c) => c.id));
+      const mergedCart = new Map();
+      state.cart.forEach((item) => {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) return;
+        const productId = typeof item.productId === 'string' ? item.productId : '';
+        const product = productMap.get(productId);
+        if (!product) return;
+
+        const maxVariantIdx = Array.isArray(product.variants) && product.variants.length > 0
+          ? product.variants.length - 1
+          : 0;
+        const rawVarIdx = Number(item.variantIndex);
+        const variantIndex = Number.isInteger(rawVarIdx) && rawVarIdx >= 0 && rawVarIdx <= maxVariantIdx
+          ? rawVarIdx
+          : 0;
+
+        const rawQty = Number(normalizeDigits(item.qty));
+        const qty = Number.isFinite(rawQty) && rawQty > 0
+          ? Math.min(999, Math.max(1, Math.round(rawQty)))
+          : 1;
+
+        const colorId = typeof item.colorId === 'string' && validColorIds.has(item.colorId)
+          ? item.colorId
+          : 'lilac';
+        const note = typeof item.note === 'string' ? compactWhitespace(item.note).slice(0, 160) : '';
+        const key = [productId, variantIndex, colorId, note].join('|');
+
+        const existing = mergedCart.get(key);
+        if (existing) {
+          existing.qty = Math.min(999, existing.qty + qty);
+        } else {
+          mergedCart.set(key, { key, productId, variantIndex, qty, colorId, note });
+        }
+      });
+      const cleanCart = Array.from(mergedCart.values());
+      if (JSON.stringify(cleanCart) !== JSON.stringify(state.cart)) {
         state.cart = cleanCart;
         writeStorage(STORAGE_KEYS.cart, JSON.stringify(state.cart));
       }
-      const cleanFavs = state.favorites.filter((id) => typeof id === 'string' && validIds.has(id));
+      const cleanFavs = state.favorites.filter((id) => typeof id === 'string' && productMap.has(id));
       if (cleanFavs.length !== state.favorites.length) {
         state.favorites = cleanFavs;
         writeStorage(STORAGE_KEYS.favs, JSON.stringify(state.favorites));
