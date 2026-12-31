@@ -169,6 +169,9 @@
       itemRestored: 'تمت استعادة المنتج ✓',
       cartEmptyCta: 'تصفح المنتجات',
       sheetEmptyCategories: 'لا يوجد قسم مطابق لبحثك',
+      footerHelpLink: 'مساعدة / بلّغ عن مشكلة',
+      footerHelpWaText: 'السلام عليكم Pretty Deco، أحتاج مساعدة أو أود الإبلاغ عن مشكلة في الموقع.',
+      footerPrivacy: 'لا نستخدم ملفات تعريف ارتباط إعلانية — تبقى السلة والمفضلة على جهازك فقط، وتُرسل الطلبات مباشرة عبر واتساب.',
     },
     fr: {
       pageTitle: 'Pretty Deco | Déco, dragées et cadeaux personnalisés — Sig, Mascara',
@@ -302,6 +305,9 @@
       itemRestored: 'Article restauré ✓',
       cartEmptyCta: 'Parcourir le catalogue',
       sheetEmptyCategories: 'Aucune catégorie trouvée',
+      footerHelpLink: 'Aide / Signaler un problème',
+      footerHelpWaText: 'Bonjour Pretty Deco, j’ai besoin d’aide ou je souhaite signaler un problème sur la boutique.',
+      footerPrivacy: 'Aucun cookie publicitaire — votre panier et vos favoris restent uniquement sur votre appareil, et les commandes sont envoyées directement via WhatsApp.',
     },
   };
 
@@ -909,6 +915,11 @@
       promoPill.textContent = (state.products.length === 0 && (state.isLoading || state.loadFailed))
         ? dict.promoLocation
         : dict.promoCount(state.products.length);
+    }
+
+    const footerHelpWa = document.getElementById('footer-help-wa');
+    if (footerHelpWa) {
+      footerHelpWa.href = buildWhatsappUrl(dict.footerHelpWaText);
     }
 
     renderFaq();
@@ -2619,8 +2630,10 @@
       );
       const topWa = document.getElementById('top-whatsapp-btn');
       const promoWa = document.getElementById('promo-wa-link');
+      const footerHelpWa = document.getElementById('footer-help-wa');
       if (topWa) topWa.href = waBase;
       if (promoWa) promoWa.href = waBase;
+      if (footerHelpWa) footerHelpWa.href = buildWhatsappUrl(t().footerHelpWaText);
 
       state.isLoading = false;
       state.loadFailed = false;
