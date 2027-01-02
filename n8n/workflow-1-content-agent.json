@@ -1,0 +1,318 @@
+{
+  "name": "Pretty Deco — Workflow 1: Content Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 18 * * 0,2,4"
+            }
+          ]
+        }
+      },
+      "id": "11111111-1111-4111-8111-111111111101",
+      "name": "Schedule (Sun/Tue/Thu 18:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "11111111-1111-4111-8111-111111111102",
+      "name": "Telegram Trigger (/post)",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        420
+      ],
+      "webhookId": "22222222-2222-4222-8222-222222222201",
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Pretty Deco Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "33333333-3333-4333-8333-333333333301",
+              "leftValue": "={{ ($json.message?.text || '').trim().split(/\\s+/)[0].split('@')[0].toLowerCase() }}",
+              "rightValue": "/post",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "33333333-3333-4333-8333-333333333302",
+              "leftValue": "={{ String($json.message?.chat?.id || '') }}",
+              "rightValue": "5586694122",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "11111111-1111-4111-8111-111111111103",
+      "name": "Is /post Command?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        460,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://pretty-deco.netlify.app/public/catalog.json",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "11111111-1111-4111-8111-111111111104",
+      "name": "Fetch Catalog",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const raw = $input.all().map((item) => item.json);\nlet products = [];\n\nif (raw.length === 1 && Array.isArray(raw[0])) {\n  products = raw[0];\n} else if (raw.length === 1 && Array.isArray(raw[0].products)) {\n  products = raw[0].products;\n} else {\n  products = raw.filter((p) => p && typeof p === 'object' && p.id);\n}\n\nif (!products.length) {\n  throw new Error('Catalog is empty or invalid JSON format');\n}\n\nconst product = products[Math.floor(Math.random() * products.length)];\nconst occasions = Array.isArray(product.occasions) ? product.occasions.join('، ') : '';\n\nconst prompt = [\n  'أنت كاتب محتوى مبدع لمتجر Pretty Deco (@pretty_deco6) في سيق، ولاية معسكر (الجزائر)، متخصص في التوزيعات، الهدايا، الكادرات، والمطبوعات المصنوعة بحب وإتقان.',\n  'اكتب كتيبة (Caption) قصيرة، دافئة وطبيعية بالدارجة الجزائرية الراقية (بأسلوب قريب من القلب وبسيط) لهذا المنتج:',\n  `- الاسم: ${product.name}`,\n  `- الفئة: ${product.category}`,\n  `- السعر: ${product.price}`,\n  `- المناسبات: ${occasions}`,\n  '',\n  'الشروط الإلزامية:',\n  '- لا تخترع أي سعر أو معلومة غير موجودة أعلاه.',\n  '- الطول الأقصى: حوالي 700 حرف (باش تناسب Telegram و Instagram/Facebook).',\n  '- استعمل إيموجي خفيفة وأنيقة (2 إلى 4 فقط).',\n  '- اذكر الموقع سيق / معسكر بأسلوب لطيف.',\n  '- أضف في الأخير رابط الكتالوج: https://pretty-deco.netlify.app/',\n  '- أضف هاشتاغات جزائرية مناسبة مثل: #PrettyDeco #سيق #معسكر #الجزائر وهاشتاغين مرتبطين بالمنتج.',\n  '- أعطيني نص الكتيبة النهائي فقط بدون أي مقدمة أو شرح أو علامات ```.'\n].join('\\n');\n\nconst geminiBody = {\n  contents: [\n    {\n      parts: [\n        { text: prompt }\n      ]\n    }\n  ],\n  generationConfig: {\n    temperature: 0.85,\n    maxOutputTokens: 512,\n    thinkingConfig: {\n      thinkingBudget: 0\n    }\n  }\n};\n\nreturn [\n  {\n    json: {\n      product,\n      geminiBody\n    }\n  }\n];"
+      },
+      "id": "11111111-1111-4111-8111-111111111105",
+      "name": "Pick Random Product",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.geminiBody) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "11111111-1111-4111-8111-111111111106",
+      "name": "Generate Darja Caption (Gemini)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_GEMINI_CREDENTIAL_ID",
+          "name": "Gemini API Key (x-goog-api-key)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const product = $('Pick Random Product').first().json.product;\nconst siteUrl = 'https://pretty-deco.netlify.app/';\n\nlet text = $json.candidates?.[0]?.content?.parts?.[0]?.text || '';\ntext = text.replace(/```[a-z]*\\n?/gi, '').replace(/```/g, '').trim();\n\nif (!text) {\n  text = `${product.name} ✨\\nالسعر: ${product.price}\\nخدمة متقنة بحب في سيق، ولاية معسكر 💐\\nللطلب تفضلوا للكتالوج:\\n${siteUrl}\\n#PrettyDeco #سيق #معسكر #الجزائر`;\n}\n\nif (!text.includes(siteUrl)) {\n  text = `${text}\\n\\n${siteUrl}`;\n}\n\nif (text.length > 1020) {\n  text = text.slice(0, 1017).trimEnd() + '...';\n}\n\nreturn {\n  json: {\n    product_id: product.id,\n    product_name: product.name,\n    image_url: product.image_url,\n    caption: text\n  }\n};"
+      },
+      "id": "11111111-1111-4111-8111-111111111107",
+      "name": "Format Telegram Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendPhoto",
+        "chatId": "5586694122",
+        "binaryData": false,
+        "file": "={{ $json.image_url }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "✅ موافقة ونشر",
+                    "additionalFields": {
+                      "callback_data": "={{ 'approve_' + $json.product_id }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "🔄 بدّل الكتيبة",
+                    "additionalFields": {
+                      "callback_data": "={{ 'regen_' + $json.product_id }}"
+                    }
+                  },
+                  {
+                    "text": "❌ خليه",
+                    "additionalFields": {
+                      "callback_data": "={{ 'cancel_' + $json.product_id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "caption": "={{ $json.caption }}"
+        }
+      },
+      "id": "11111111-1111-4111-8111-111111111108",
+      "name": "Send Preview to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1680,
+        300
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Pretty Deco Telegram Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule (Sun/Tue/Thu 18:00)": {
+      "main": [
+        [
+          {
+            "node": "Fetch Catalog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger (/post)": {
+      "main": [
+        [
+          {
+            "node": "Is /post Command?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is /post Command?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Catalog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Catalog": {
+      "main": [
+        [
+          {
+            "node": "Pick Random Product",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Random Product": {
+      "main": [
+        [
+          {
+            "node": "Generate Darja Caption (Gemini)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Darja Caption (Gemini)": {
+      "main": [
+        [
+          {
+            "node": "Format Telegram Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Telegram Payload": {
+      "main": [
+        [
+          {
+            "node": "Send Preview to Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Algiers",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

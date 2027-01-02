@@ -1,0 +1,654 @@
+[
+  {
+    "id": "PK-01",
+    "name": "باك مناقشة التخرج",
+    "category": "باقات جاهزة",
+    "price": "2000 دج",
+    "occasions": [
+      "تخرج",
+      "مناقشة المذكرة",
+      "نجاح جامعي"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Fr-01.webp"
+  },
+  {
+    "id": "PK-02",
+    "name": "باك المولود والنفاس",
+    "category": "باقات جاهزة",
+    "price": "1500 دج",
+    "occasions": [
+      "مولود جديد",
+      "نفاس",
+      "عقيقة"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Pr-02.webp"
+  },
+  {
+    "id": "PK-03",
+    "name": "باك العروس والحنة",
+    "category": "باقات جاهزة",
+    "price": "2000 دج",
+    "occasions": [
+      "عرس",
+      "حنة العروس",
+      "توديع العزوبية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Fr-03.webp"
+  },
+  {
+    "id": "PK-04",
+    "name": "باك حفلة عيد الميلاد",
+    "category": "باقات جاهزة",
+    "price": "2000 دج",
+    "occasions": [
+      "عيد ميلاد",
+      "حفلة أطفال"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Fr-04.webp"
+  },
+  {
+    "id": "PK-05",
+    "name": "باك أصحاب المشاريع",
+    "category": "باقات جاهزة",
+    "price": "800 دج",
+    "occasions": [
+      "افتتاح مشروع",
+      "علامة تجارية",
+      "تغليف طلبيات"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Fr-05.webp"
+  },
+  {
+    "id": "DR-01",
+    "name": "توزيعات عيد ميلاد (شوكولاطة)",
+    "category": "توزيعات",
+    "price": "50 دج / قطعة",
+    "occasions": [
+      "عيد ميلاد",
+      "حفلة أطفال"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-01.webp"
+  },
+  {
+    "id": "DR-02",
+    "name": "توزيعات تخرج / باك (عطر أو علب)",
+    "category": "توزيعات",
+    "price": "ابتداءً من 200 دج",
+    "occasions": [
+      "تخرج",
+      "بكالوريا",
+      "نجاح دراسي"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-02.webp"
+  },
+  {
+    "id": "DR-03",
+    "name": "توزيعات شوكولاطة عرس وحنة (كاراكو/شدة)",
+    "category": "توزيعات",
+    "price": "50 – 60 دج",
+    "occasions": [
+      "عرس",
+      "حنة العروس",
+      "خطوبة",
+      "فاتحة"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-03-2.webp"
+  },
+  {
+    "id": "DR-04",
+    "name": "توزيعات نفاس ومولود (عطر أو شوكولاطة)",
+    "category": "توزيعات",
+    "price": "50 دج / عطر 200 دج",
+    "occasions": [
+      "نفاس",
+      "مولود جديد",
+      "عقيقة"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-04.webp"
+  },
+  {
+    "id": "DR-05",
+    "name": "توزيعات شوكولاطة مبروك الحجاب",
+    "category": "توزيعات",
+    "price": "50 دج / قطعة",
+    "occasions": [
+      "مبروك الحجاب",
+      "مناسبة عائلية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-05.webp"
+  },
+  {
+    "id": "DR-06",
+    "name": "توزيعات شوكولاطة حج وعيد",
+    "category": "توزيعات",
+    "price": "50 دج / قطعة",
+    "occasions": [
+      "حج",
+      "عمرة",
+      "عيد الفطر",
+      "عيد الأضحى"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-06.webp"
+  },
+  {
+    "id": "DR-07",
+    "name": "توزيعات شوكولاطة فعالية توعوية",
+    "category": "توزيعات",
+    "price": "50 دج / قطعة",
+    "occasions": [
+      "فعاليات توعوية",
+      "مبادرات جمعوية",
+      "أيام عالمية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-07.webp"
+  },
+  {
+    "id": "DR-08",
+    "name": "توزيعات حنة عروس",
+    "category": "توزيعات",
+    "price": "200 دج / قطعة",
+    "occasions": [
+      "حنة العروس",
+      "عرس",
+      "خطوبة"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-08.webp"
+  },
+  {
+    "id": "DR-09",
+    "name": "توزيعات ليبلاينور (Lip Liner)",
+    "category": "توزيعات",
+    "price": "150 دج / قطعة",
+    "occasions": [
+      "حنة العروس",
+      "توديع العزوبية",
+      "عيد ميلاد",
+      "حفلة بنات"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-09.webp"
+  },
+  {
+    "id": "DR-10",
+    "name": "توزيعات شوكولاطة مغلفة",
+    "category": "توزيعات",
+    "price": "70 دج / قطعة",
+    "occasions": [
+      "عرس",
+      "خطوبة",
+      "نجاح",
+      "نفاس",
+      "جميع المناسبات"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-10.webp"
+  },
+  {
+    "id": "DR-11",
+    "name": "توزيعات سيالات (أقلام)",
+    "category": "توزيعات",
+    "price": "100 دج / قطعة",
+    "occasions": [
+      "تخرج",
+      "بكالوريا",
+      "نجاح دراسي",
+      "فعاليات"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-11.webp"
+  },
+  {
+    "id": "DR-12",
+    "name": "توزيعات كونكريت (Concrete)",
+    "category": "توزيعات",
+    "price": "150 دج / قطعة",
+    "occasions": [
+      "عرس",
+      "خطوبة",
+      "نفاس",
+      "تخرج"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Dr-12.webp"
+  },
+  {
+    "id": "ST-01",
+    "name": "باك مناقشة التخرج الكامل",
+    "category": "تخرج ومناقشة",
+    "price": "2000 دج",
+    "occasions": [
+      "تخرج",
+      "مناقشة المذكرة",
+      "نجاح جامعي"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Fr-01.webp"
+  },
+  {
+    "id": "ST-02",
+    "name": "جريدة التخرج",
+    "category": "تخرج ومناقشة",
+    "price": "600 دج",
+    "occasions": [
+      "تخرج",
+      "مناقشة المذكرة",
+      "بكالوريا"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Jr-01.webp"
+  },
+  {
+    "id": "ST-03",
+    "name": "لافتة الباب + ملصقات الماء",
+    "category": "تخرج ومناقشة",
+    "price": "لافتة 600 دج / ماء 50 دج",
+    "occasions": [
+      "تخرج",
+      "مناقشة المذكرة"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Jr-02.webp"
+  },
+  {
+    "id": "ST-04",
+    "name": "ستيكرز شوتينغ + كروت شوكولاطة",
+    "category": "تخرج ومناقشة",
+    "price": "50 دج / قطعة",
+    "occasions": [
+      "تخرج",
+      "مناقشة المذكرة",
+      "شوتينغ التخرج"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Jr-03.webp"
+  },
+  {
+    "id": "FR-01",
+    "name": "كادر القمر",
+    "category": "إطارات مخصصة",
+    "price": "900 دج",
+    "occasions": [
+      "عيد ميلاد",
+      "ذكرى زواج",
+      "خطوبة",
+      "مولود جديد",
+      "هدية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Cr-01.webp"
+  },
+  {
+    "id": "FR-02",
+    "name": "إطار سُلّم التخرج",
+    "category": "إطارات مخصصة",
+    "price": "900 دج",
+    "occasions": [
+      "تخرج",
+      "بكالوريا",
+      "نجاح جامعي"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Cr-02.webp"
+  },
+  {
+    "id": "FR-03",
+    "name": "إطار 3D / بيانات المولود",
+    "category": "إطارات مخصصة",
+    "price": "1200 دج",
+    "occasions": [
+      "مولود جديد",
+      "نفاس",
+      "عقيقة",
+      "هدية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Cr-03.webp"
+  },
+  {
+    "id": "FR-04",
+    "name": "إطار نجاح (BEM / 5ème)",
+    "category": "إطارات مخصصة",
+    "price": "900 دج",
+    "occasions": [
+      "نجاح دراسي",
+      "شهادة التعليم المتوسط BEM",
+      "نجاح الابتدائي 5ème"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Cr-04.webp"
+  },
+  {
+    "id": "FR-05",
+    "name": "إطار عيد ميلاد / كولاج",
+    "category": "إطارات مخصصة",
+    "price": "900 دج",
+    "occasions": [
+      "عيد ميلاد",
+      "هدية تذكارية",
+      "مناسبة عائلية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Cr-05.webp"
+  },
+  {
+    "id": "PT-01",
+    "name": "ثيم عيد ميلاد كامل",
+    "category": "ديكور حفلات",
+    "price": "حسب الكمية",
+    "occasions": [
+      "عيد ميلاد",
+      "حفلة أطفال"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Pt-theme.webp"
+  },
+  {
+    "id": "PT-02",
+    "name": "ستيكرز التورتة (Cake Toppers)",
+    "category": "ديكور حفلات",
+    "price": "10 قطع بـ 200 دج",
+    "occasions": [
+      "عيد ميلاد",
+      "تخرج",
+      "نفاس",
+      "حفلات"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Sr-01.webp"
+  },
+  {
+    "id": "PT-03",
+    "name": "تغليف مشروبات وكروت شوتينغ",
+    "category": "ديكور حفلات",
+    "price": "50 – 60 دج",
+    "occasions": [
+      "عيد ميلاد",
+      "تخرج",
+      "حفلات عائلية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Sr-02.webp"
+  },
+  {
+    "id": "PT-04",
+    "name": "لعبة «من هي العروس القادمة؟»",
+    "category": "ديكور حفلات",
+    "price": "200 دج",
+    "occasions": [
+      "حنة العروس",
+      "توديع العزوبية",
+      "عرس"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Br-01.webp"
+  },
+  {
+    "id": "GF-01",
+    "name": "باقة ورد ساتان (حج / مناسبة)",
+    "category": "هدايا وورد ساتان",
+    "price": "ابتداءً من 1000 دج",
+    "occasions": [
+      "حج",
+      "عمرة",
+      "عيد ميلاد",
+      "تخرج",
+      "خطوبة",
+      "هدية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Fl-01.webp"
+  },
+  {
+    "id": "GF-02",
+    "name": "كوب زجاجي بغطاء بامبو بالاسم",
+    "category": "هدايا وورد ساتان",
+    "price": "800 دج",
+    "occasions": [
+      "عيد ميلاد",
+      "تخرج",
+      "هدية مخصصة",
+      "يوم المرأة"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Vr-01.webp"
+  },
+  {
+    "id": "GF-03",
+    "name": "كوب هدية مع كيس التقديم",
+    "category": "هدايا وورد ساتان",
+    "price": "1500 دج",
+    "occasions": [
+      "عيد ميلاد",
+      "تخرج",
+      "هدية مخصصة",
+      "مناسبة عائلية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Vr-02.webp"
+  },
+  {
+    "id": "GF-04",
+    "name": "بوكس هدية مخصص",
+    "category": "هدايا وورد ساتان",
+    "price": "ابتداءً من 1200 دج",
+    "occasions": [
+      "عيد ميلاد",
+      "تخرج",
+      "خطوبة",
+      "ذكرى زواج",
+      "هدية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Cd-01.webp"
+  },
+  {
+    "id": "CV-01",
+    "name": "غلاف الدفتر العائلي",
+    "category": "أغلفة ودفاتر",
+    "price": "250 دج",
+    "occasions": [
+      "زواج",
+      "عرس",
+      "عقد قران"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Pr-01.webp"
+  },
+  {
+    "id": "CV-02",
+    "name": "غلاف الدفتر الصحي للمولود",
+    "category": "أغلفة ودفاتر",
+    "price": "300 دج",
+    "occasions": [
+      "مولود جديد",
+      "نفاس",
+      "عقيقة"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Pr-02.webp"
+  },
+  {
+    "id": "CV-03",
+    "name": "دفتر تمريض / بلانر بالاسم (50 صفحة)",
+    "category": "أغلفة ودفاتر",
+    "price": "1200 دج (50 صفحة)",
+    "occasions": [
+      "دخول جامعي",
+      "تخرج",
+      "هدية للطلبة والممرضين"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Pr-03.webp"
+  },
+  {
+    "id": "CV-04",
+    "name": "جريدة عيد ميلاد",
+    "category": "أغلفة ودفاتر",
+    "price": "600 دج",
+    "occasions": [
+      "عيد ميلاد",
+      "هدية تذكارية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Jr-04.webp"
+  },
+  {
+    "id": "CV-05",
+    "name": "طباعة صور تذكارية",
+    "category": "أغلفة ودفاتر",
+    "price": "70 دج / صورة",
+    "occasions": [
+      "ذكرى",
+      "عيد ميلاد",
+      "عرس",
+      "تخرج",
+      "هدية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Cr-06.webp"
+  },
+  {
+    "id": "BZ-01",
+    "name": "كارت فيزيت + ستيكرز شعار",
+    "category": "مطبوعات Pro",
+    "price": "20 دج / قطعة",
+    "occasions": [
+      "أصحاب المشاريع",
+      "افتتاح محل",
+      "متاجر أونلاين"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Fr-05.webp"
+  },
+  {
+    "id": "BZ-02",
+    "name": "كروت Press-on Nails وأكياس تغليف",
+    "category": "مطبوعات Pro",
+    "price": "50 دج / قطعة",
+    "occasions": [
+      "مشاريع التجميل",
+      "Press-on Nails",
+      "تغليف طلبيات"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Xr-02.webp"
+  },
+  {
+    "id": "BZ-03",
+    "name": "ستيكرز عبارات وخطوبة",
+    "category": "مطبوعات Pro",
+    "price": "50 دج / قطعة",
+    "occasions": [
+      "خطوبة",
+      "عرس",
+      "تغليف هدايا",
+      "مشاريع"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Xr-03.webp"
+  },
+  {
+    "id": "BZ-04",
+    "name": "بوسترات فعاليات",
+    "category": "مطبوعات Pro",
+    "price": "200 دج / قطعة",
+    "occasions": [
+      "فعاليات",
+      "معارض",
+      "تظاهرات ثقافية",
+      "افتتاح مشروع"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Xr-04.webp"
+  },
+  {
+    "id": "ED-01",
+    "name": "لوحة الحروف العربية المنقطة",
+    "category": "وسائل تعليمية",
+    "price": "100 دج",
+    "occasions": [
+      "دخول مدرسي",
+      "تحضيري",
+      "تعليم الأطفال"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Er-01.webp"
+  },
+  {
+    "id": "ED-02",
+    "name": "لوحة الحساب والجمع",
+    "category": "وسائل تعليمية",
+    "price": "1000 دج",
+    "occasions": [
+      "دخول مدرسي",
+      "تعليم الأطفال",
+      "هدية تعليمية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Er-02.webp"
+  },
+  {
+    "id": "ED-03",
+    "name": "بطاقات جدول الضرب بالاسم",
+    "category": "وسائل تعليمية",
+    "price": "100 دج",
+    "occasions": [
+      "دخول مدرسي",
+      "مراجعة دراسية",
+      "تعليم الأطفال"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Er-03.webp"
+  },
+  {
+    "id": "ED-04",
+    "name": "باك وسائل تعليمية كامل",
+    "category": "وسائل تعليمية",
+    "price": "1200 دج",
+    "occasions": [
+      "دخول مدرسي",
+      "تحضيري",
+      "هدية تعليمية للأطفال"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Er-04.webp"
+  },
+  {
+    "id": "PR-01",
+    "name": "بطاقة عمل (وجهان) + QR",
+    "category": "تغليف وبطاقات",
+    "price": "40 دج / قطعة",
+    "occasions": [
+      "أصحاب المشاريع",
+      "متاجر أونلاين",
+      "هوية بصرية"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Fr-05.webp"
+  },
+  {
+    "id": "PR-02",
+    "name": "بطاقة شكر للطلبيات + QR",
+    "category": "تغليف وبطاقات",
+    "price": "20 دج / قطعة",
+    "occasions": [
+      "متاجر أونلاين",
+      "تغليف طلبيات",
+      "أصحاب المشاريع"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Pt-02.webp"
+  },
+  {
+    "id": "PR-03",
+    "name": "ستيكر دائري للتغليف",
+    "category": "تغليف وبطاقات",
+    "price": "20 دج / قطعة",
+    "occasions": [
+      "تغليف طلبيات",
+      "متاجر أونلاين",
+      "مشاريع الحلويات والهدايا"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Pt-03.webp"
+  },
+  {
+    "id": "PR-04",
+    "name": "بطاقة تعليق للهدايا (Hang Tag)",
+    "category": "تغليف وبطاقات",
+    "price": "20 دج / قطعة",
+    "occasions": [
+      "تغليف هدايا",
+      "متاجر أونلاين",
+      "مناسبات"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Pt-04.webp"
+  },
+  {
+    "id": "PR-05",
+    "name": "كيس تقديم ورقي مخصص",
+    "category": "تغليف وبطاقات",
+    "price": "300 دج / قطعة",
+    "occasions": [
+      "تغليف هدايا",
+      "متاجر أونلاين",
+      "مناسبات وأفراح"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Pt-05.webp"
+  },
+  {
+    "id": "PR-06",
+    "name": "بطاقة وفاء (Carte Fidélité)",
+    "category": "تغليف وبطاقات",
+    "price": "30 دج / قطعة",
+    "occasions": [
+      "أصحاب المشاريع",
+      "محلات وصالونات",
+      "متاجر أونلاين"
+    ],
+    "image_url": "https://pretty-deco.netlify.app/images/Pt-06.webp"
+  }
+]
